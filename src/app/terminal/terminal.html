@@ -1,0 +1,226 @@
+<div class="shell" #root (pointermove)="onPointer($event)">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <nav class="topbar">
+    @if (view() !== 'lang') {
+      <button type="button" class="back" (click)="back()">
+        <span class="arrow">←</span>
+        <span>{{ view() === 'main' ? t().exit : t().back }}</span>
+        <kbd>esc</kbd>
+      </button>
+    }
+    <p class="crumbs" aria-label="ruta">
+      @for (c of crumbs(); track $index; let lst = $last) {
+        <span [class.last]="lst">{{ c }}</span>
+        @if (!lst) { <span class="sep">/</span> }
+      }
+    </p>
+  </nav>
+
+  <main class="stage" #stage>
+    <div class="col" [class.center]="view() === 'lang'">
+      <!-- ── cabecera ─────────────────────────────── -->
+      @switch (view()) {
+        @case ('lang') {
+          <header class="hero hero--lang">
+            <p class="eyebrow" data-a>{{ profile.handle }} · portfolio</p>
+            <h1 class="display" data-a>Elige idioma<span class="soft"> / Choose language</span></h1>
+          </header>
+        }
+        @case ('main') {
+          <header class="hero">
+            <p class="status" data-a><span class="dot"></span>{{ profile.status[lang()] }}</p>
+            <h1 class="display" data-a>{{ profile.name }}</h1>
+            <p class="role" data-a>{{ profile.role[lang()] }}</p>
+            <p class="focus" data-a>{{ profile.focus }}</p>
+          </header>
+        }
+        @default {
+          <header class="section-head">
+            <p class="eyebrow" data-a>
+              <span class="no">{{ sectionNo() }}</span>
+              <span class="rule"></span>
+              {{ eyebrow() }}
+            </p>
+            <h2 class="display display--sm" data-a [attr.data-scramble]="title()"></h2>
+            @if (view() === 'project') {
+              <p class="desc" data-a>{{ project().summary[lang()] }}</p>
+            } @else {
+              <p class="desc" data-a>{{ desc() }}</p>
+            }
+          </header>
+        }
+      }
+
+      <!-- ── contenido ────────────────────────────── -->
+      @switch (view()) {
+        @case ('whoami') {
+          <div class="split">
+            <div class="prose">
+              @for (p of profile.bio[lang()]; track $index) {
+                <p data-a>{{ p }}</p>
+              }
+              <dl class="facts" data-a>
+                <div><dt>{{ t().labels.base }}</dt><dd>{{ profile.base[lang()] }}</dd></div>
+                <div><dt>{{ t().labels.email }}</dt><dd>{{ profile.email }}</dd></div>
+              </dl>
+            </div>
+            <div class="stats">
+              @for (s of stats; track s.value) {
+                <div class="stat panel" data-a>
+                  <strong>{{ s.value }}</strong>
+                  <span>{{ s.label[lang()] }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @case ('exp') {
+          <ol class="timeline">
+            @for (job of experience; track job.company; let first = $first) {
+              <li data-a>
+                <span class="node" [class.live]="first"></span>
+                <article class="panel job">
+                  <header>
+                    <div>
+                      <h3>{{ job.role[lang()] }}</h3>
+                      <p class="company">{{ job.company }}</p>
+                    </div>
+                    <div class="when">
+                      @if (first) { <span class="badge">{{ t().labels.now }}</span> }
+                      <span>{{ job.period[lang()] }}</span>
+                    </div>
+                  </header>
+                  <p class="clients"><span>{{ t().labels.clients }}</span> {{ job.clients }}</p>
+                  <ul class="bullets">
+                    @for (pt of job.points[lang()]; track $index) {
+                      <li>{{ pt }}</li>
+                    }
+                  </ul>
+                </article>
+              </li>
+            }
+          </ol>
+        }
+
+        @case ('project') {
+          <div class="split split--project">
+            <section class="panel" data-a>
+              <p class="label">{{ t().labels.highlights }}</p>
+              <ul class="bullets">
+                @for (d of project().details[lang()]; track $index) {
+                  <li>{{ d }}</li>
+                }
+              </ul>
+            </section>
+            <aside class="panel" data-a>
+              <p class="label">{{ t().labels.stack }}</p>
+              <div class="tags">
+                @for (s of project().stack; track s) { <span>{{ s }}</span> }
+              </div>
+            </aside>
+          </div>
+        }
+
+        @case ('stack') {
+          <div class="tiers">
+            @for (lv of levels; track lv.id) {
+              <section class="tier" [attr.data-level]="lv.id" data-a>
+                <header class="tier-head">
+                  <div class="meter" [attr.aria-label]="lv.name[lang()]">
+                    @for (i of [1, 2, 3]; track i) { <i [class.on]="i <= lv.score"></i> }
+                  </div>
+                  <h3>{{ lv.name[lang()] }}</h3>
+                  <p>{{ lv.desc[lang()] }}</p>
+                  <span class="count">{{ lv.skills.length }}</span>
+                </header>
+                <div class="skill-grid">
+                  @for (s of lv.skills; track s.name) {
+                    <div class="skill panel">
+                      <div class="skill-top">
+                        <strong>{{ s.name }}</strong>
+                        <span class="area">{{ areas[s.area][lang()] }}</span>
+                      </div>
+                      @if (s.note) { <p>{{ s.note[lang()] }}</p> }
+                    </div>
+                  }
+                </div>
+              </section>
+            }
+          </div>
+        }
+
+        @case ('edu') {
+          <div class="edu-grid">
+            @for (e of education; track e.place; let i = $index) {
+              <article class="panel edu" data-a>
+                <span class="edu-no">{{ (i + 1).toString().padStart(2, '0') }}</span>
+                <h3>{{ e.title[lang()] }}</h3>
+                <p>{{ e.place }}@if (e.period) { · {{ e.period }} }</p>
+              </article>
+            }
+          </div>
+        }
+
+        @case ('contact') {
+          <div class="panel contact-card" data-a>
+            <p class="label">Email</p>
+            <p class="mail">{{ profile.email }}</p>
+            <p class="where"><span class="dot"></span>{{ profile.base[lang()] }} · {{ profile.status[lang()] }}</p>
+          </div>
+        }
+      }
+
+      <!-- ── opciones obligatorias ────────────────── -->
+      @if (cards().length) {
+        <div class="menu" [class]="'menu--' + menuStyle()" role="listbox">
+          @for (o of cards(); track $index) {
+            <button
+              type="button"
+              role="option"
+              class="opt"
+              data-a
+              [class.sel]="cursor() === $index"
+              [attr.aria-selected]="cursor() === $index"
+              (mouseenter)="cursor.set($index)"
+              (click)="choose($index)"
+            >
+              <span class="k">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+              <span class="lbl">
+                <span class="name">{{ o.label }}</span>
+                @if (o.sub) { <small>{{ o.sub }}</small> }
+              </span>
+              @if (o.tags) {
+                <span class="mini-tags">
+                  @for (tg of o.tags; track tg) { <span>{{ tg }}</span> }
+                </span>
+              }
+              @if (o.meta) { <span class="meta">{{ o.meta }}</span> }
+              <span class="go">→</span>
+            </button>
+          }
+        </div>
+      }
+
+      @if (actions().length) {
+        <div class="actions">
+          @for (o of actions(); track $index) {
+            <button
+              type="button"
+              class="pill"
+              data-a
+              [class.sel]="cursor() === cards().length + $index"
+              (mouseenter)="cursor.set(cards().length + $index)"
+              (click)="choose(cards().length + $index)"
+            >
+              <span class="k">{{ (cards().length + $index + 1).toString().padStart(2, '0') }}</span>
+              {{ o.label }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </main>
+</div>
