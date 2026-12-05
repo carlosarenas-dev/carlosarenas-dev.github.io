@@ -1,0 +1,2 @@
+<app-desk-scene (click)="enter()" [class.clickable]="phase() === 'outside'" />
+<app-terminal [active]="phase() === 'inside'" (shutdown)="exit()" />

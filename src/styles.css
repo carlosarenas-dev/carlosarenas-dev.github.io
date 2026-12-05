@@ -1,0 +1,11 @@
+:root {
+  --amber: #ffb000;
+  --amber-hi: #ffd27a;
+  --amber-dim: rgba(255, 176, 0, 0.55);
+  --amber-faint: rgba(255, 176, 0, 0.18);
+  --bg: #0a0908;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: #ece4d8; font-family: var(--mono); overflow: hidden; }
+::selection { background: var(--amber); color: #000; }
