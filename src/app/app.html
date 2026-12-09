@@ -1,2 +1,26 @@
-<app-desk-scene (click)="enter()" [class.clickable]="phase() === 'outside'" />
-<app-terminal [active]="phase() === 'inside'" (shutdown)="exit()" />
+<header class="nav" [class.hide]="hidden()">
+  <button type="button" class="logo" (click)="home()" [attr.aria-label]="name">
+    <span class="lname">{{ name }}</span>
+  </button>
+  <nav class="links">
+    @for (l of links; track l.id) {
+      <button type="button" (click)="nav(l.anchor)">{{ t().nav[l.id] }}</button>
+    }
+  </nav>
+  <button type="button" class="lang" (click)="site.toggleLang()" [attr.aria-label]="'Idioma / Language'" magnetic="0.25">
+    <span [class.on]="site.lang() === 'es'">ES</span><span [class.on]="site.lang() === 'en'">EN</span>
+  </button>
+  <button type="button" class="burger" (click)="toggleMenu()" [class.x]="menu()" aria-label="Menú">
+    <i></i><i></i>
+  </button>
+</header>
+
+<div class="overlay" #overlay>
+  @for (l of links; track l.id) {
+    <button type="button" (click)="nav(l.anchor)">{{ t().nav[l.id] }}</button>
+  }
+</div>
+
+<router-outlet />
+
+<div class="curtain" #curtain aria-hidden="true"></div>

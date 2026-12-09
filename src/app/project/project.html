@@ -1,0 +1,46 @@
+@let l = L();
+@let pr = p();
+<article class="page">
+  <button type="button" class="back" (click)="backToList()">← {{ t().projectsBack }}</button>
+  @for (_ of [pr.id]; track _) {
+    <h1 class="name">{{ pr.name }}</h1>
+  }
+  <div class="meta">
+    <div>
+      <span class="k">{{ t().stackLabel }}</span>
+      <span class="v">{{ pr.stack.join(' · ') }}</span>
+    </div>
+    <div>
+      <span class="k">{{ t().linkLabel }}</span>
+      @if (pr.url) {
+        <a class="v link" [href]="pr.url" target="_blank" rel="noopener">{{ t().repo }} ↗</a>
+      } @else {
+        <span class="v">{{ t().private }}</span>
+      }
+    </div>
+    <div class="num">0{{ index() + 1 }} / 0{{ total }}</div>
+  </div>
+
+  <div class="cover" [class.shot]="!!pr.shot">
+    @if (img()) {
+      <img [src]="img()" [alt]="pr.name" />
+    }
+  </div>
+
+  <div class="body">
+    <p class="summary" data-reveal>{{ pr.summary[l] }}</p>
+    <div class="hl" data-reveal>
+      <span class="k">{{ t().highlights }}</span>
+      <ul>
+        @for (d of pr.details[l]; track $index) {
+          <li>{{ d }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <a class="next" [href]="'/proyecto/' + next().id" (click)="$event.preventDefault(); go(next().id)" data-reveal>
+    <span class="k">{{ t().next }}</span>
+    <span class="nn">{{ next().name }} <span class="arr" magnetic="0.3">→</span></span>
+  </a>
+</article>

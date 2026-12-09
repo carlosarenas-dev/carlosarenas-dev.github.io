@@ -1,0 +1,200 @@
+@let l = L();
+<!-- ── Hero: teclas con física ─────────────────────────────────── -->
+<section class="hero" id="inicio" #hero>
+  <div class="hero-inner">
+    <div class="stage" #stage></div>
+    <h1 class="sr-only">{{ profile.name }} — {{ profile.role[l] }}</h1>
+    <div class="hero-foot">
+      <p class="role">{{ profile.role[l] }}</p>
+      <p class="avail"><span class="dot"></span>{{ t().available }} · {{ profile.base[l] }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- fondo Three.js de las secciones (fijo, detrás del contenido) -->
+<div class="bg-gl" #bg aria-hidden="true"></div>
+
+<!-- ── Sobre mí ────────────────────────────────────────────────── -->
+<section class="sec about" id="sobre">
+  <div class="sec-in">
+    <p class="kicker">{{ t().aboutKicker }}</p>
+    @for (_ of [l]; track _) {
+      <p class="statement">{{ statement[l] }}</p>
+    }
+    <div class="about-grid">
+      <div class="bio">
+        @for (p of profile.bio[l]; track $index) {
+          <p>{{ p }}</p>
+        }
+        <a class="btn-pill" [href]="profile.cv" download magnetic="0.3">
+          <span data-magnetic-inner>{{ t().cv }} ↓</span>
+        </a>
+      </div>
+      <div class="stats">
+        @for (s of stats; track $index) {
+          <div class="stat">
+            <span class="num" [attr.data-count]="s.value">{{ s.value }}</span>
+            <span class="lbl">{{ s.label[l] }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Experiencia: lista de empresas + detalle ────────────────── -->
+<section class="sec" id="experiencia">
+  <div class="sec-in">
+    <p class="kicker">{{ t().expKicker }}</p>
+    @for (_ of [l]; track _) {
+      <h2 class="title">{{ t().expTitle }}</h2>
+    }
+    @let job = experience[openJob()];
+    <div class="exp">
+      <div class="exp-list" role="tablist">
+        @for (j of experience; track j.company; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="exp-tab"
+            [class.on]="openJob() === i"
+            [attr.aria-selected]="openJob() === i"
+            (click)="selectJob(i)"
+          >
+            <span class="when">{{ j.period[l] }}</span>
+            <span class="co">{{ j.company }}</span>
+            <span class="role-sm">{{ j.role[l] }}</span>
+          </button>
+        }
+      </div>
+      <article class="exp-card" role="tabpanel" #jobCard>
+        <header class="exp-card-head">
+          <div>
+            <h3>{{ job.company }}</h3>
+            <p class="role-sm">{{ job.role[l] }}</p>
+          </div>
+          <div class="exp-meta">
+            <span class="when">{{ job.period[l] }}</span>
+            <span class="clients">{{ job.clients }}</span>
+          </div>
+        </header>
+        <ul>
+          @for (pt of job.points[l]; track $index) {
+            <li>{{ pt }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── Proyectos ───────────────────────────────────────────────── -->
+<section class="sec" id="proyectos">
+  <div class="sec-in">
+    <p class="kicker">{{ t().projKicker }}</p>
+    @for (_ of [l]; track _) {
+      <h2 class="title">{{ t().projTitle }}</h2>
+    }
+    <div class="plist" (pointerleave)="leaveProjects()">
+      @for (p of projects; track p.id; let i = $index) {
+        <a
+          class="prow"
+          [href]="'/proyecto/' + p.id"
+          [class.dim]="hovered() && hovered() !== p.id"
+          (pointerenter)="enterProject(p.id)"
+          (click)="$event.preventDefault(); open(p.id)"
+        >
+          <span class="pi">0{{ i + 1 }}</span>
+          <span class="pn">{{ p.name }}</span>
+          <span class="ps">{{ p.stack.join(' · ') }}</span>
+          @if (touch && images()[p.id]) {
+            <img class="pimg" [src]="images()[p.id]" alt="" />
+          }
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ── Habilidades: técnicas | blandas en dos columnas ────────── -->
+<section class="sec" id="stack">
+  <div class="sec-in">
+    <h2 class="kicker">{{ t().skillsTitle }}</h2>
+    <div class="skills">
+      <div class="skills-col">
+        <div class="col-head">
+          <h3>{{ t().hardTitle }}</h3>
+          <span class="adv-legend"><i></i>{{ levelName('advanced') }}</span>
+        </div>
+        <div class="groups">
+          @for (g of groups; track g.id) {
+            <div class="group">
+              <span class="group-name">{{ g.name[l] }}</span>
+              <ul class="chips">
+                @for (s of g.skills; track s.name) {
+                  <li class="chip" [class.adv]="s.level === 'advanced'" [attr.title]="(s.note?.[l] ?? '') || levelName(s.level)">
+                    @if (s.icon) {
+                      <img [src]="'icons/' + s.icon + '.svg'" alt="" loading="lazy" />
+                    } @else {
+                      <span class="glyph">{{ s.glyph }}</span>
+                    }
+                    <span>{{ s.name }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="skills-col">
+        <div class="col-head">
+          <h3>{{ t().softTitle }}</h3>
+        </div>
+        <ul class="softs">
+          @for (k of softSkills; track $index) {
+            <li class="soft">
+              <span class="glyph">{{ k.glyph }}</span>
+              <div>
+                <h4>{{ k.name[l] }}</h4>
+                <p>{{ k.desc[l] }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contacto ────────────────────────────────────────────────── -->
+<section class="sec contact" id="contacto">
+  <div class="sec-in">
+    <p class="kicker">{{ t().contactKicker }}</p>
+    <div class="contact-main">
+      @for (_ of [l]; track _) {
+        <h2 class="title huge">{{ t().contactTitle }}</h2>
+      }
+      <a class="btn-big" [href]="'mailto:' + profile.email" magnetic="0.5">
+        <span data-magnetic-inner>{{ t().write }}</span>
+      </a>
+    </div>
+    <div class="contact-row">
+      <button type="button" class="pill" (click)="copy()">{{ copied() ? t().copied : profile.email }}</button>
+      <a class="pill" [href]="profile.github" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="pill" [href]="profile.cv" download>{{ t().cv }} ↓</a>
+    </div>
+  </div>
+  <footer class="foot">© 2026 {{ profile.name }}</footer>
+</section>
+
+<!-- vista previa flotante de proyectos -->
+<div class="preview" #preview aria-hidden="true">
+  <div class="reel">
+    @for (p of projects; track p.id) {
+      @if (images()[p.id]) {
+        <img [src]="images()[p.id]" [class.shot]="!!p.shot" alt="" />
+      }
+    }
+  </div>
+  <span class="view">{{ t().view }}</span>
+</div>
