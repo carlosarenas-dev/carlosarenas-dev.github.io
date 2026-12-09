@@ -1,2 +1,51 @@
-:host { display: block; height: 100%; }
-app-desk-scene.clickable { cursor: pointer; }
+:host { display: block; }
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px var(--pad);
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.nav.hide { transform: translateY(-110%); }
+.logo { display: flex; align-items: center; font: 600 18px var(--display); letter-spacing: -0.02em; transition: color 0.25s; }
+.logo:hover { color: var(--accent); }
+.links { margin-left: auto; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(18, 18, 20, 0.7); backdrop-filter: blur(12px); border: 1px solid var(--line); }
+.links button { padding: 8px 16px; border-radius: 999px; font: 500 14px var(--sans); color: var(--muted); transition: color 0.25s, background 0.25s; }
+.links button:hover { color: var(--text); background: var(--bg-3); }
+.lang { display: flex; padding: 4px; border-radius: 999px; background: rgba(18, 18, 20, 0.7); backdrop-filter: blur(12px); border: 1px solid var(--line); font: 500 13px var(--mono); }
+.lang span { padding: 6px 11px; border-radius: 999px; color: var(--muted); transition: background 0.3s, color 0.3s; }
+.lang span.on { background: var(--text); color: var(--bg); }
+.burger { display: none; position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--text); }
+.burger i { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--bg); transition: transform 0.4s var(--spring); }
+.burger i:first-child { top: 18px; }
+.burger i:last-child { top: 24px; }
+.burger.x i:first-child { transform: translateY(3px) rotate(45deg); }
+.burger.x i:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--pad);
+  background: var(--accent);
+  color: #fff;
+}
+.overlay button { text-align: left; font: 600 clamp(44px, 11vw, 80px) / 1.05 var(--display); letter-spacing: -0.04em; }
+
+.curtain { position: fixed; inset: 0; z-index: 40; display: none; background: var(--accent); }
+
+@media (max-width: 860px) {
+  .links { display: none; }
+  .lang { margin-left: auto; }
+  .burger { display: block; }
+}

@@ -1,11 +1,28 @@
 :root {
-  --amber: #ffb000;
-  --amber-hi: #ffd27a;
-  --amber-dim: rgba(255, 176, 0, 0.55);
-  --amber-faint: rgba(255, 176, 0, 0.18);
-  --bg: #0a0908;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --bg: #0b0b0c;
+  --bg-2: #121214;
+  --bg-3: #1b1b1e;
+  --text: #f1f0ea;
+  --muted: #8d8c86;
+  --line: rgba(241, 240, 234, 0.08);
+  --line-2: rgba(241, 240, 234, 0.2);
+  --accent: #ff3b30;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --pad: clamp(20px, 4vw, 64px);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: var(--bg); color: #ece4d8; font-family: var(--mono); overflow: hidden; }
-::selection { background: var(--amber); color: #000; }
+html { background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
