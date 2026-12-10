@@ -123,9 +123,35 @@ export const PROJECTS: {
   summary: L;
   details: L<string[]>;
   url?: string;
+  /** sitio publicado (demo en vivo) */
+  demo?: string;
   /** captura real (en public/); si no hay, se dibuja una portada con canvas */
   shot?: string;
 }[] = [
+  {
+    id: 'lafesta',
+    name: 'La Festa Perú',
+    stack: ['Three.js', 'GLSL', 'GSAP', 'JavaScript'],
+    shot: 'projects/lafesta.webp',
+    summary: {
+      es: 'Sitio web para una productora de eventos de Lima. Toda la página está sobre un escenario 3D en tiempo real que la cámara recorre al hacer scroll: luces, sonido, pantalla LED y toldo cambian según cada servicio.',
+      en: 'Website for an event production company in Lima. The whole page sits on a real-time 3D stage that the camera travels through as you scroll: lights, sound, LED screen and tent change for each service.',
+    },
+    details: {
+      es: [
+        'Escenario 100% hecho por código: cabezas móviles con haces volumétricos, pantalla LED con shader propio, truss, parlantes y toldo, con instanciado para dibujar todo en pocas llamadas.',
+        'Cada servicio resalta en el escenario el equipo del que habla, y el portafolio de eventos se proyecta en la pantalla LED con una transición por bloques.',
+        'Post-proceso propio: bloom dual Kawase, MSAA + FXAA y un final de cuadro reescrito que ahorra 3–4 ms por cuadro sin cambiar la imagen; calidad adaptativa según los fps reales.',
+        'Cotizador por WhatsApp de una pregunta a la vez con calendario propio, y versión móvil donde cada sección cabe en una pantalla.',
+      ],
+      en: [
+        'Stage built entirely in code: moving heads with volumetric beams, an LED wall with a custom shader, truss, speakers and tent, using instancing to draw everything in a few calls.',
+        'Each service highlights its own equipment on stage, and the event portfolio is projected on the LED wall with a block-by-block transition.',
+        'Custom post-processing: dual Kawase bloom, MSAA + FXAA and a rewritten end of frame that saves 3–4 ms per frame with an identical image; adaptive quality based on real frame times.',
+        'One-question-at-a-time WhatsApp quote builder with a custom calendar, and a mobile version where every section fits one screen.',
+      ],
+    },
+  },
   {
     id: 'devcomponents',
     name: 'DevComponents',
@@ -309,6 +335,7 @@ export const UI = {
     stackLabel: 'Tecnologías',
     linkLabel: 'Enlace',
     repo: 'Repositorio',
+    demo: 'Ver en vivo',
     private: 'Privado',
     highlights: 'Lo más destacado',
     next: 'Siguiente proyecto',
@@ -338,6 +365,7 @@ export const UI = {
     stackLabel: 'Technologies',
     linkLabel: 'Link',
     repo: 'Repository',
+    demo: 'Live site',
     private: 'Private',
     highlights: 'Highlights',
     next: 'Next project',
