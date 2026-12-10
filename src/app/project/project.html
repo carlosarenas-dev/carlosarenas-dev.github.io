@@ -12,6 +12,9 @@
     </div>
     <div>
       <span class="k">{{ t().linkLabel }}</span>
+      @if (pr.demo) {
+        <a class="v link" [href]="pr.demo" target="_blank" rel="noopener">{{ t().demo }} ↗</a>
+      }
       @if (pr.url) {
         <a class="v link" [href]="pr.url" target="_blank" rel="noopener">{{ t().repo }} ↗</a>
       } @else {
