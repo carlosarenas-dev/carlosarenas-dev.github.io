@@ -153,6 +153,58 @@ export const PROJECTS: {
     },
   },
   {
+    id: 'custodio',
+    name: 'Custodio',
+    stack: ['Kotlin', 'Jetpack Compose', 'Python', 'WebAuthn'],
+    shot: 'projects/custodio.webp',
+    summary: {
+      es: 'Sistema de ahorro acompañado: una persona de confianza guarda el dinero de otra y ambas ven lo mismo en tiempo real. App Android para quien guarda, web móvil con Face ID para el dueño y un servidor propio.',
+      en: 'Accompanied savings system: a trusted person keeps someone else’s money and both see the same numbers in real time. Android app for the keeper, a Face ID–locked mobile web app for the owner and a self-hosted server.',
+    },
+    details: {
+      es: [
+        'Los pedidos llegan como notificación y se responden sin abrir la app: «Ya envié», otra cantidad escrita en la propia notificación o «No»; al tocarla se abre la app del banco que elija cada usuario.',
+        'Avisos en vivo sin Firebase: un servicio en primer plano conectado por Server-Sent Events, con reconexión y sin perder ni repetir avisos.',
+        'Web protegida con passkeys (WebAuthn): verificación de firmas ES256 y CBOR implementada en el servidor, con activación por enlace de un solo uso.',
+        'Gráficos dibujados a mano (evolución del ahorro, flujo por día, gasto por categoría), reportes semanales y mensuales, y resúmenes automáticos en Discord.',
+        'Servidor en Python sin frameworks (SQLite, systemd, respaldos diarios) con instalador de un solo comando.',
+      ],
+      en: [
+        'Requests arrive as notifications and can be answered without opening the app: “Sent”, a different amount typed into the notification itself, or “No”; tapping opens whichever banking app the user picked.',
+        'Live alerts without Firebase: a foreground service connected through Server-Sent Events, reconnecting without losing or repeating alerts.',
+        'Web app protected with passkeys (WebAuthn): ES256 signature and CBOR verification implemented on the server, enrolled through a one-time link.',
+        'Hand-drawn charts (savings over time, daily flow, spending by category), weekly and monthly reports, and automatic Discord summaries.',
+        'Framework-free Python server (SQLite, systemd, daily backups) with a one-command installer.',
+      ],
+    },
+  },
+  {
+    id: 'stocktrace',
+    name: 'StockTrace',
+    stack: ['Spring Boot', 'Angular', 'PostgreSQL', 'Docker'],
+    shot: 'projects/stocktrace.webp',
+    summary: {
+      es: 'Sistema web de control de inventario y trazabilidad con tablero de indicadores para una pyme comercial. Proyecto académico de Cibertec (EFSRT) en equipo de tres, que coordiné.',
+      en: 'Web system for inventory control and traceability with a KPI dashboard for a small retail business. Academic project at Cibertec (EFSRT), built by a team of three that I coordinated.',
+    },
+    details: {
+      es: [
+        'Kardex valorizado por costo promedio, transferencias entre almacenes con bloqueos en base de datos para evitar inconsistencias y auditoría de cada movimiento.',
+        'Tablero de indicadores: valor del inventario, exactitud por conteos cíclicos (IRA), rotación, alertas de stock y clasificación ABC.',
+        'Pronóstico de demanda por suavizado exponencial con stock de seguridad, y módulo de calidad de datos.',
+        'Seguridad con JWT y roles, reportes en PDF y Excel, 24 pruebas automatizadas y prueba de carga con 50 usuarios (p95 de 59 ms, sin errores).',
+        'Despliegue con Docker Compose, integración continua y respaldos; gestionado con Scrum.',
+      ],
+      en: [
+        'Weighted-average-cost stock ledger, transfers between warehouses with database locking to prevent inconsistencies, and an audit trail for every movement.',
+        'KPI dashboard: inventory value, cycle-count accuracy (IRA), turnover, stock alerts and ABC classification.',
+        'Demand forecasting with exponential smoothing and safety stock, plus a data-quality module.',
+        'JWT security with roles, PDF and Excel reports, 24 automated tests and a 50-user load test (p95 of 59 ms, no errors).',
+        'Deployed with Docker Compose, continuous integration and backups; managed with Scrum.',
+      ],
+    },
+  },
+  {
     id: 'devcomponents',
     name: 'DevComponents',
     stack: ['Angular', 'TypeScript'],
