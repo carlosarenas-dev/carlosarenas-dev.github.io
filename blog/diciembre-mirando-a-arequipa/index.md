@@ -8,8 +8,8 @@ Este mes ando avanzando proyectos para otras empresas. Uno de ellos es la nueva 
 
 ![La web de La Festa con su escenario 3D](la-festa.webp "La web de La Festa, sobre un escenario 3D.")
 
-Ahora estoy en Lima y mi pareja en Arequipa, así que volvimos a las llamadas. Voy a pasar **Navidad con mi familia** y el **26 de diciembre viajo a Arequipa** para recibir el Año Nuevo juntos.
+Voy a pasar **Navidad con mi familia** en Lima y después viajo a **Arequipa** para recibir el Año Nuevo.
 
-Y hay un plan más grande para el 2027: **mudarme a Arequipa**, con mi mascota incluida. Para eso quiero hacer más proyectos remotos, de esos que puedo llevar conmigo a cualquier ciudad.
+Y hay un plan más grande para el 2027: **mudarme a Arequipa**. Para eso quiero hacer más proyectos remotos, de esos que puedo llevar conmigo a cualquier ciudad.
 
 Este año hice webs en 3D, sistemas, apps para Android e iOS y terminales POS. Si algo aprendí es que me adapto a lo que venga.

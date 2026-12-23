@@ -1,10 +1,10 @@
 ---
 title: El Colca, sin guía
 date: 2026-08-01
-summary: Vacaciones en el trabajo y tres o cuatro días en el Colca, otra vez solos y a la aventura.
+summary: Vacaciones en el trabajo y tres o cuatro días en el Colca, otra vez a la aventura.
 cover: chivay.png
 ---
-Aproveché mis vacaciones y nos fuimos al **Colca** tres o cuatro días, otra vez solos y sin guía.
+Aproveché mis vacaciones y fui al **Colca** tres o cuatro días, otra vez sin guía.
 
 ## Chivay
 
@@ -30,4 +30,4 @@ Y el pueblo estaba lleno de huskies, que nos encantan.
 
 ![Un monedero de rana entre flores](recuerdo.png "Lo único que compré.")
 
-En los últimos días cenamos en un lugar especial para los dos. De ahí solo me traje **este recuerdo**.
+Del viaje solo me traje **este recuerdo**.

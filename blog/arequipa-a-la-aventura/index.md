@@ -1,24 +1,24 @@
 ---
 title: Arequipa, a la aventura
 date: 2026-06-01
-summary: Sin guía y sin planes complicados. Pizza en la plaza, billar, karaoke y una ciudad que empezaba a sentirse nuestra.
+summary: Sin guía y sin planes complicados. Pizza en la plaza, billar, karaoke y una ciudad por descubrir.
 cover: ruta-del-sillar.png
 ---
-En ese primer viaje me quedé en Arequipa **casi un mes**. Nunca me gustó buscar guía: lo que más disfrutaba era salir los dos a la aventura, sin saber qué nos iba a tocar.
+En mi primer viaje me quedé en Arequipa **casi un mes**. Nunca me gustó buscar guía: lo que más disfrutaba era salir a la aventura, sin saber qué iba a tocar.
 
 ## Planes sencillos
 
-Uno de nuestros favoritos era comprar pizza y comerla en la Plaza de Armas, mirando pasar a la gente.
+Uno de mis favoritos era comprar pizza y comerla en la Plaza de Armas, mirando pasar a la gente.
 
 ![Pizza en la Plaza de Armas de noche](pizza-plaza.png) ![Una calle peatonal del centro de Arequipa de noche](calle-noche.png)
 
 ![Una mesa de billar azul](billar.png)
 
-Mi pareja me enseñó a jugar billar, y se volvió **una de mis actividades favoritas**. También íbamos al karaoke y salíamos a comer.
+Aprendí a jugar billar, y se volvió **una de mis actividades favoritas**. También hubo karaoke y mucha comida arequipeña.
 
 ## Atrapados en el cine
 
-![Un pasillo vacío con puertas de emergencia](cine-salidas.png "No había nadie. Solo nosotros y las salidas de emergencia.")
+![Un pasillo vacío con puertas de emergencia](cine-salidas.png "No había nadie. Solo salidas de emergencia.")
 
 Un día, al salir de una película, terminamos en un pasillo vacío donde todas las puertas eran salidas de emergencia. No podíamos salir sin hacer sonar las alarmas. Hoy me río.
 

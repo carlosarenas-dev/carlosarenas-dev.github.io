@@ -14,11 +14,11 @@ Me entusiasmaba porque juntaba dos cosas que me gustan: programar y ver que lo q
 
 Al inicio todo era energía. Empezamos a contactar negocios, a pensar propuestas y a repartirnos el trabajo.
 
-Pero con el tiempo aparecieron los problemas que no se ven al principio. **Nos faltó comunicación**, y cada uno entendía sus responsabilidades de forma distinta. Lo que para uno era urgente, para otro podía esperar. Sin acuerdos claros, el proyecto se fue desviando poco a poco hasta quedarse quieto.
+Pero con el tiempo aparecieron los problemas que no se ven al principio. **Nos faltó definir mejor la comunicación y las responsabilidades**, y el proyecto se detuvo.
 
 ## Lo que me dejó
 
-No lo cuento como un fracaso. Me dejó algo que no se aprende programando: un proyecto entre varias personas depende tanto de cómo se organizan como de lo que saben hacer.
+Me dejó algo que no se aprende programando: un proyecto entre varias personas depende tanto de cómo se organizan como de lo que saben hacer.
 
 Ahora tengo claro que hay que hablar claro desde el principio, dejar definido quién hace qué y revisar seguido cómo vamos. Suena obvio, pero hasta que no lo vives no lo entiendes.
 

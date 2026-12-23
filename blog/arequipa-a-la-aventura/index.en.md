@@ -1,22 +1,22 @@
 ---
 title: Arequipa, on an adventure
-summary: No guide and no complicated plans. Pizza in the plaza, pool, karaoke and a city that was starting to feel like ours.
+summary: No guide and no complicated plans. Pizza in the plaza, pool, karaoke and a city to discover.
 ---
-On that first trip I stayed in Arequipa for **almost a month**. I never liked hiring a guide: what I enjoyed most was the two of us heading out on an adventure, without knowing what we'd find.
+On my first trip I stayed in Arequipa for **almost a month**. I never liked hiring a guide: what I enjoyed most was heading out on an adventure, without knowing what I'd find.
 
 ## Simple plans
 
-One of our favorites was buying pizza and eating it in the Plaza de Armas, watching people go by.
+One of my favorites was buying pizza and eating it in the Plaza de Armas, watching people go by.
 
 ![Pizza in the Plaza de Armas at night](pizza-plaza.png) ![A pedestrian street in downtown Arequipa at night](calle-noche.png)
 
 ![A blue pool table](billar.png)
 
-My partner taught me how to play pool, and it became **one of my favorite things to do**. We also went to karaoke and out to eat.
+I learned how to play pool, and it became **one of my favorite things to do**. There was also karaoke and plenty of local food.
 
 ## Trapped at the movies
 
-![An empty hallway with emergency doors](cine-salidas.png "Nobody around. Just us and the emergency exits.")
+![An empty hallway with emergency doors](cine-salidas.png "Nobody around. Just emergency exits.")
 
 One day, on our way out of a movie, we ended up in an empty hallway where every door was an emergency exit. We couldn't get out without setting off the alarms. I laugh about it now.
 

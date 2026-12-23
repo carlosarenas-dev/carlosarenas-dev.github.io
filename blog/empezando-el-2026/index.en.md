@@ -12,11 +12,11 @@ It excited me because it brought together two things I love: coding, and seeing 
 
 At first it was all energy. We started reaching out to businesses, putting proposals together and splitting the work.
 
-But over time the problems you don't see at the start showed up. **We lacked communication**, and each of us understood our responsibilities differently. What was urgent for one could wait for another. Without clear agreements, the project slowly drifted until it came to a stop.
+But over time the problems you don't see at the start showed up. **We needed clearer communication and responsibilities**, and the project came to a stop.
 
 ## What it left me
 
-I don't see it as a failure. It taught me something you don't learn by coding: a project between several people depends as much on how they organize as on what they know how to do.
+It taught me something you don't learn by coding: a project between several people depends as much on how they organize as on what they know how to do.
 
 Now I know you have to talk clearly from the start, define who does what, and check in often on how it's going. It sounds obvious, but you don't really get it until you live it.
 

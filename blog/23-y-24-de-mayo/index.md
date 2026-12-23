@@ -1,10 +1,10 @@
 ---
 title: 23 y 24 de mayo
 date: 2026-05-23
-summary: Los dos días más importantes de mi año. Mon Laferte en Lima, un vuelo sin dormir y Arequipa junto a mi pareja.
+summary: Mon Laferte en Lima, un vuelo sin dormir y otro concierto en Arequipa.
 cover: misti.png
 ---
-Dos conciertos, dos ciudades y una noche sin dormir. Si tuviera que elegir los días más importantes de mi 2026, serían estos.
+Dos conciertos, dos ciudades y una noche sin dormir. Si tuviera que elegir dos días de mi 2026, serían estos.
 
 ## 23 de mayo: Lima
 
@@ -14,7 +14,7 @@ Vi a Mon Laferte en vivo por primera vez, y **en primera fila**. Atrás mío est
 
 ![Un pedazo del concierto en Lima](concierto-lima.mp4 "Un pedazo del concierto en Lima.")
 
-Esa noche no pude dormir. Al día siguiente lo volvería a vivir, pero con mi pareja y en una ciudad que no conocía.
+Esa noche no pude dormir. Al día siguiente lo volvería a vivir, pero en una ciudad que no conocía.
 
 ## Esperando a Mon
 
@@ -22,20 +22,20 @@ Esa noche no pude dormir. Al día siguiente lo volvería a vivir, pero con mi pa
 
 Llegué a Arequipa a las 10 de la mañana. Afuera había muchísima gente esperando a Mon, así que me quedé en la sala de llegadas, por si tenía la suerte de saludarla.
 
-Ahí conocí a Gabriela, que venía del mismo concierto con sus discos firmados. Esperamos conversando hasta que una guardia nos sacó, jaja. Quince minutos después, Mon pasó frente a nosotros. No pude saludarla, pero conseguí una foto de ella mirando directo a mi cámara.
+Ahí conocí a Gabriela, que venía del mismo concierto con sus discos firmados. Esperamos conversando hasta que nos pidieron salir. Quince minutos después, Mon pasó frente a nosotros. No pude saludarla, pero conseguí una foto de ella mirando directo a mi cámara.
 
 ![Discos de Mon Laferte](discos-firmados.png "En la sala de llegadas.") ![Fans y policías en la zona de llegadas](aeropuerto.png "Afuera, esperando con todos.")
 
 ![Mon Laferte mirando a la cámara entre la gente](mon-mirando.png "Mon, en el aeropuerto.")
 
-Mi pareja se sumó y fuimos los tres a probar suerte al hotel. Mon nunca apareció, pero en el camino vi por primera vez el **Misti**. Esa fue mi bienvenida.
+Después fuimos a probar suerte al hotel. Mon nunca apareció, pero en el camino vi por primera vez el **Misti**. Esa fue mi bienvenida.
 
 ![El volcán Misti nevado sobre la ciudad](misti.png "El Misti, en la ruta al hotel.")
 
-## 24 de mayo: Arequipa, juntos
+## 24 de mayo: Arequipa
 
-Caminamos por la ciudad sin apuro y en la noche fuimos al concierto. Nos alejamos un poco de la gente y lo disfrutamos a nuestra manera, solo los dos.
+Caminé por la ciudad sin apuro y en la noche fui al concierto. Lo vi con más calma, un poco lejos de la gente.
 
-![El escenario de noche en Arequipa](arequipa-escenario.png) ![Un vaso de cerveza en el concierto](arequipa-cerveza.png)
+![El escenario de noche en Arequipa](arequipa-escenario.png)
 
-Después de tantas llamadas y tantos planes, **por fin estábamos ahí, juntos**, con su voz de fondo.
+Dos conciertos de mi artista favorita en dos días, y una ciudad nueva por conocer.

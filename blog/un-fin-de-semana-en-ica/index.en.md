@@ -1,8 +1,8 @@
 ---
 title: A weekend in Ica
-summary: On the way back to Lima, an unplanned stop. Another city, a hotel and a fleeting weekend, just the two of us.
+summary: On the way back to Lima, an unplanned stop. A fleeting weekend by the Huacachina lagoon.
 ---
-On the way back to Lima, after almost a month in Arequipa, we decided to stop in Ica. A fleeting weekend, just the two of us.
+On the way back to Lima, after almost a month in Arequipa, I made a stop in Ica. A fleeting weekend.
 
 I was wearing formal clothes, nothing suited for the desert, haha. It didn't matter: we pedaled around the **Huacachina** lagoon and ate shaved ice by the water.
 

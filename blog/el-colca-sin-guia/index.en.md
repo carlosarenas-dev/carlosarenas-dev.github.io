@@ -1,8 +1,8 @@
 ---
 title: The Colca, no guide
-summary: Vacation days at work and three or four days in the Colca, on our own and on an adventure again.
+summary: Vacation days at work and three or four days in the Colca, on an adventure again.
 ---
-I used my vacation days and we went to the **Colca** for three or four days, again on our own and with no guide.
+I used my vacation days and went to the **Colca** for three or four days, again with no guide.
 
 ## Chivay
 
@@ -28,4 +28,4 @@ And the town was full of huskies, which we love.
 
 ![A frog coin purse among flowers](recuerdo.png "The only thing I bought.")
 
-In the last days we had dinner at a place that was special to both of us. The only thing I brought back was **this keepsake**.
+The only thing I brought back from the trip was **this keepsake**.

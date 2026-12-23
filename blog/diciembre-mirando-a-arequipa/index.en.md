@@ -6,8 +6,8 @@ This month I'm moving forward on projects for other companies. One of them is th
 
 ![The La Festa website with its 3D stage](la-festa.webp "The La Festa website, on a 3D stage.")
 
-I'm in Lima now and my partner is in Arequipa, so we're back to calls. I'll spend **Christmas with my family**, and on **December 26 I'm traveling to Arequipa** to welcome the New Year together.
+I'll spend **Christmas with my family** in Lima, and then I'm traveling to **Arequipa** to welcome the New Year.
 
-And there's a bigger plan for 2027: **moving to Arequipa**, pet included. For that I want to take on more remote projects, the kind I can carry with me to any city.
+And there's a bigger plan for 2027: **moving to Arequipa**. For that I want to take on more remote projects, the kind I can carry with me to any city.
 
 This year I built 3D websites, systems, Android and iOS apps, and POS terminals. If I learned anything, it's that I adapt to whatever comes.
