@@ -1,3 +1,5 @@
+import type { IconName } from './ui/icon';
+
 export type Lang = 'es' | 'en';
 type L<T = string> = Record<Lang, T>;
 
@@ -8,17 +10,19 @@ export const PROFILE = {
   role: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' } as L,
   focus: 'Backend · Frontend · Bases de datos · Móvil',
   base: { es: 'Lima, Perú · Remoto', en: 'Lima, Peru · Remote' } as L,
-  status: { es: 'Programador I en Hiper S.A · abierto a nuevas oportunidades', en: 'Developer I at Hiper S.A · open to new opportunities' } as L,
+  status: { es: 'Programador I en Hiper S.A. y abierto a nuevas oportunidades.', en: 'Developer I at Hiper S.A. and open to new opportunities.' } as L,
   bio: {
     es: [
-      'Me apasiona la tecnología y estar en constante movimiento: me gusta crear cosas, aprender algo nuevo cada día y entender cómo funciona todo por dentro.',
-      'Estoy terminando Ingeniería de Sistemas en Cibertec y llevo casi 3 años trabajando como desarrollador, sobre todo en proyectos para banca en varios países.',
-      'Me adapto a cualquier ambiente, equipo o tecnología, y los desafíos son justo lo que me motiva a seguir mejorando.',
+      'No me bastaba con jugar: quería cambiar los juegos para que fueran mejores. Intentándolo **descubrí la programación**. Hice cursos gratuitos en internet y seguí por mi cuenta, sobre todo con Java.',
+      'Al terminar el colegio ya no tenía dudas. Entré a Computación e Informática en Cibertec y, a la vez, a estudiar inglés en WeTALK. Mucho de lo que veíamos en clase ya lo había practicado, así que busqué prácticas y **las conseguí en el segundo ciclo**.',
+      'Desde entonces he pasado por empresas de rubros muy distintos y también he trabajado por mi cuenta. **No me quedo en una sola parte**: he levantado requerimientos, programado, desplegado y dado soporte cuando algo fallaba.',
+      'También uso IA todos los días. Me ahorra tiempo, pero reviso lo que entrega: **quien responde por el código soy yo**.',
     ],
     en: [
-      'I am passionate about technology and about always being on the move: I love building things, learning something new every day and understanding how everything works under the hood.',
-      'I am finishing my Systems Engineering degree at Cibertec and have been working as a developer for almost 3 years, mostly on banking projects across several countries.',
-      'I adapt to any environment, team or technology, and challenges are exactly what keeps me motivated to keep improving.',
+      "Playing wasn't enough for me: I wanted to change the games to make them better. That's how **I discovered programming**. I took free online courses and kept going on my own, mostly with Java.",
+      'By the time I finished high school I had no doubts. I enrolled in Computer Science & IT at Cibertec and started studying English at WeTALK. I had already practised much of what we covered in class, so I looked for an internship and **got one in my second term**.',
+      "Since then I've worked at companies in very different industries, and on my own as well. **I don't stick to just one part**: I've gathered requirements, coded, deployed and provided support when something broke.",
+      'I also use AI every day. It saves me time, but I review what it gives me: **I am the one who answers for the code**.',
     ],
   } as L<string[]>,
   email: 'arenasgarrocarlos@gmail.com',
@@ -31,32 +35,24 @@ export const EXPERIENCE: {
   period: L;
   company: string;
   role: L;
-  clients: string;
   points: L<string[]>;
 }[] = [
   {
     period: { es: 'Jun 2025 — hoy', en: 'Jun 2025 — now' },
     company: 'Hiper S.A',
-    role: { es: 'Programador I · Equipo Autonomía', en: 'Developer I · Autonomy team' },
-    clients: 'BAC (6 países) · Bancard',
+    role: { es: 'Programador I, equipo Autonomía', en: 'Developer I, Autonomy team' },
     points: {
       es: [
-        'Responsable único de los desarrollos de BAC en 6 países de Centroamérica, con trato directo con el cliente bajo Scrum.',
-        'Mejora end-to-end del pago de servicios en el POS Android: menú rediseñado, subcategorías y buscador, desplegada en los 6 países.',
-        'Nuevas funcionalidades en hipercenter, el motor que procesa las transacciones entre los POS y el banco (Java 8/11).',
-        'Ajuste del flujo de Remesas entre POS y servidor para que el banco pueda editar los datos de clientes.',
+        'Llevo de principio a fin los desarrollos que me asignan en un sistema transaccional: análisis, código, pruebas y despliegue, con Scrum.',
+        'Rehíce un flujo de pagos en una app Android, con un menú nuevo, subcategorías y buscador. Ya está en producción.',
         'Cola de desarrollos con estimación de esfuerzo; todas las entregas a tiempo, con pases a certificación y producción.',
-        'Calidad con SonarQube y OWASP; consultas SQL Server para otros equipos; plantilla para más de 10 manuales en Confluence.',
-        'Etapa inicial en Mantenimiento: tickets críticos bajo SLA y microservicios Spring Boot + Angular de BAC y Bancard.',
+        'Etapa inicial en Mantenimiento: tickets críticos bajo SLA y microservicios Spring Boot + Angular.',
       ],
       en: [
-        'Sole developer owning BAC deliverables across 6 Central American countries, working directly with the client in Scrum.',
-        'End-to-end improvement of bill payments on the Android POS: redesigned menu, subcategories and search, rolled out in all 6 countries.',
-        'New features in hipercenter, the engine that processes transactions between POS terminals and the bank (Java 8/11).',
-        'Adjusted the Remittances flow between POS and server so the bank can edit customer data.',
+        "I take the developments assigned to me on a transaction system from start to finish: analysis, code, testing and deployment, using Scrum.",
+        'Reworked a payment flow in an Android app, with a new menu, subcategories and search. It is now in production.',
         'Effort-estimated development queue; every delivery on time, including certification and production releases.',
-        'Quality with SonarQube and OWASP; SQL Server queries for other bank teams; template for 10+ Confluence manuals.',
-        'Started in the Maintenance team: critical tickets within SLA and Spring Boot + Angular microservices for BAC and Bancard.',
+        'Started in the Maintenance team: critical tickets within SLA and Spring Boot + Angular microservices.',
       ],
     },
   },
@@ -64,7 +60,6 @@ export const EXPERIENCE: {
     period: { es: 'Feb 2025 — Jun 2025', en: 'Feb 2025 — Jun 2025' },
     company: 'Telco Contact',
     role: { es: 'Jefe de Sistemas', en: 'Head of IT' },
-    clients: 'Win · Claro',
     points: {
       es: [
         'Único responsable de sistemas en 2 sedes, con un asistente a cargo.',
@@ -84,7 +79,6 @@ export const EXPERIENCE: {
     period: { es: 'Oct 2024 — Ene 2025', en: 'Oct 2024 — Jan 2025' },
     company: 'Freelance',
     role: { es: 'Desarrollador Full Stack', en: 'Full Stack developer' },
-    clients: 'La Festa · Restaurante Pinedo',
     points: {
       es: [
         'Inventario y planificación para eventos de gran escala (Spring Boot + Angular), con mapa visual en Canvas y control de mermas.',
@@ -100,16 +94,15 @@ export const EXPERIENCE: {
     period: { es: 'Nov 2023 — Sep 2024', en: 'Nov 2023 — Sep 2024' },
     company: 'BC Digital Services',
     role: { es: 'Practicante de desarrollo', en: 'Developer intern' },
-    clients: 'Banco de Chile',
     points: {
       es: [
-        'Funcionalidades para una web bancaria en ASP.NET con patrón CQRS y SQL Server.',
-        'Analista funcional: sesiones con el Business Partner del banco para levantar requerimientos.',
+        'Funcionalidades para una aplicación web en ASP.NET con patrón CQRS y SQL Server.',
+        'Analista funcional: sesiones con el área de negocio para levantar requerimientos.',
         'Diseño de interfaces UI/UX en Figma.',
       ],
       en: [
-        'Features for a banking web app in ASP.NET with CQRS and SQL Server.',
-        'Functional analyst: sessions with the bank\'s Business Partner to gather requirements.',
+        'Features for a web app in ASP.NET with CQRS and SQL Server.',
+        'Functional analyst: sessions with the business side to gather requirements.',
         'UI/UX design in Figma.',
       ],
     },
@@ -127,60 +120,13 @@ export const PROJECTS: {
   demo?: string;
   /** captura real (en public/); si no hay, se dibuja una portada con canvas */
   shot?: string;
+  /** qué es, en pocas palabras (tarjetas) */
+  kind: L;
 }[] = [
-  {
-    id: 'lafesta',
-    name: 'La Festa Perú',
-    stack: ['Three.js', 'GLSL', 'GSAP', 'JavaScript'],
-    shot: 'projects/lafesta.webp',
-    summary: {
-      es: 'Sitio web para una productora de eventos de Lima. Toda la página está sobre un escenario 3D en tiempo real que la cámara recorre al hacer scroll: luces, sonido, pantalla LED y toldo cambian según cada servicio.',
-      en: 'Website for an event production company in Lima. The whole page sits on a real-time 3D stage that the camera travels through as you scroll: lights, sound, LED screen and tent change for each service.',
-    },
-    details: {
-      es: [
-        'Escenario 100% hecho por código: cabezas móviles con haces volumétricos, pantalla LED con shader propio, truss, parlantes y toldo, con instanciado para dibujar todo en pocas llamadas.',
-        'Cada servicio resalta en el escenario el equipo del que habla, y el portafolio de eventos se proyecta en la pantalla LED con una transición por bloques.',
-        'Post-proceso propio: bloom dual Kawase, MSAA + FXAA y un final de cuadro reescrito que ahorra 3–4 ms por cuadro sin cambiar la imagen; calidad adaptativa según los fps reales.',
-        'Cotizador por WhatsApp de una pregunta a la vez con calendario propio, y versión móvil donde cada sección cabe en una pantalla.',
-      ],
-      en: [
-        'Stage built entirely in code: moving heads with volumetric beams, an LED wall with a custom shader, truss, speakers and tent, using instancing to draw everything in a few calls.',
-        'Each service highlights its own equipment on stage, and the event portfolio is projected on the LED wall with a block-by-block transition.',
-        'Custom post-processing: dual Kawase bloom, MSAA + FXAA and a rewritten end of frame that saves 3–4 ms per frame with an identical image; adaptive quality based on real frame times.',
-        'One-question-at-a-time WhatsApp quote builder with a custom calendar, and a mobile version where every section fits one screen.',
-      ],
-    },
-  },
-  {
-    id: 'custodio',
-    name: 'Custodio',
-    stack: ['Kotlin', 'Jetpack Compose', 'Python', 'WebAuthn'],
-    shot: 'projects/custodio.webp',
-    summary: {
-      es: 'Sistema de ahorro acompañado: una persona de confianza guarda el dinero de otra y ambas ven lo mismo en tiempo real. App Android para quien guarda, web móvil con Face ID para el dueño y un servidor propio.',
-      en: 'Accompanied savings system: a trusted person keeps someone else’s money and both see the same numbers in real time. Android app for the keeper, a Face ID–locked mobile web app for the owner and a self-hosted server.',
-    },
-    details: {
-      es: [
-        'Los pedidos llegan como notificación y se responden sin abrir la app: «Ya envié», otra cantidad escrita en la propia notificación o «No»; al tocarla se abre la app del banco que elija cada usuario.',
-        'Avisos en vivo sin Firebase: un servicio en primer plano conectado por Server-Sent Events, con reconexión y sin perder ni repetir avisos.',
-        'Web protegida con passkeys (WebAuthn): verificación de firmas ES256 y CBOR implementada en el servidor, con activación por enlace de un solo uso.',
-        'Gráficos dibujados a mano (evolución del ahorro, flujo por día, gasto por categoría), reportes semanales y mensuales, y resúmenes automáticos en Discord.',
-        'Servidor en Python sin frameworks (SQLite, systemd, respaldos diarios) con instalador de un solo comando.',
-      ],
-      en: [
-        'Requests arrive as notifications and can be answered without opening the app: “Sent”, a different amount typed into the notification itself, or “No”; tapping opens whichever banking app the user picked.',
-        'Live alerts without Firebase: a foreground service connected through Server-Sent Events, reconnecting without losing or repeating alerts.',
-        'Web app protected with passkeys (WebAuthn): ES256 signature and CBOR verification implemented on the server, enrolled through a one-time link.',
-        'Hand-drawn charts (savings over time, daily flow, spending by category), weekly and monthly reports, and automatic Discord summaries.',
-        'Framework-free Python server (SQLite, systemd, daily backups) with a one-command installer.',
-      ],
-    },
-  },
   {
     id: 'stocktrace',
     name: 'StockTrace',
+    kind: { es: 'Inventario y trazabilidad', en: 'Inventory and traceability' },
     stack: ['Spring Boot', 'Angular', 'PostgreSQL', 'Docker'],
     shot: 'projects/stocktrace.webp',
     summary: {
@@ -205,36 +151,90 @@ export const PROJECTS: {
     },
   },
   {
-    id: 'devcomponents',
-    name: 'DevComponents',
-    stack: ['Angular', 'TypeScript'],
+    id: 'lafesta',
+    name: 'La Festa Perú',
+    kind: { es: 'Web con escenario 3D', en: 'Website on a 3D stage' },
+    stack: ['Three.js', 'GLSL', 'GSAP', 'JavaScript'],
+    shot: 'projects/lafesta.webp',
     summary: {
-      es: 'Biblioteca para guardar y reutilizar componentes UI entre proyectos.',
-      en: 'Library to store and reuse UI components across projects.',
+      es: 'Sitio web para una productora de eventos de Lima. Toda la página está sobre un escenario 3D en tiempo real que la cámara recorre al hacer scroll: luces, sonido, pantalla LED y toldo cambian según cada servicio.',
+      en: 'Website for an event production company in Lima. The whole page sits on a real-time 3D stage that the camera travels through as you scroll: lights, sound, LED screen and tent change for each service.',
     },
     details: {
-      es: ['Tabla avanzada con exportación a Excel, orden, filtros y paginación.', 'Pensada para productividad y reutilización de código.'],
-      en: ['Advanced table with Excel export, sorting, filters and pagination.', 'Built for productivity and code reuse.'],
+      es: [
+        'Escenario 100% hecho por código: cabezas móviles con haces volumétricos, pantalla LED con shader propio, truss, parlantes y toldo, con instanciado para dibujar todo en pocas llamadas.',
+        'Cada servicio resalta en el escenario el equipo del que habla, y el portafolio de eventos se proyecta en la pantalla LED con una transición por bloques.',
+        'Post-proceso propio: bloom dual Kawase, MSAA + FXAA y un final de cuadro reescrito que ahorra 3–4 ms por cuadro sin cambiar la imagen; calidad adaptativa según los fps reales.',
+        'Cotizador por WhatsApp de una pregunta a la vez con calendario propio, y versión móvil donde cada sección cabe en una pantalla.',
+      ],
+      en: [
+        'Stage built entirely in code: moving heads with volumetric beams, an LED wall with a custom shader, truss, speakers and tent, using instancing to draw everything in a few calls.',
+        'Each service highlights its own equipment on stage, and the event portfolio is projected on the LED wall with a block-by-block transition.',
+        'Custom post-processing: dual Kawase bloom, MSAA + FXAA and a rewritten end of frame that saves 3–4 ms per frame with an identical image; adaptive quality based on real frame times.',
+        'One-question-at-a-time WhatsApp quote builder with a custom calendar, and a mobile version where every section fits one screen.',
+      ],
+    },
+  },
+  {
+    id: 'custodio',
+    name: 'Custodio',
+    kind: { es: 'App Android, web y servidor', en: 'Android app, web and server' },
+    stack: ['Kotlin', 'Jetpack Compose', 'Python', 'WebAuthn'],
+    shot: 'projects/custodio.webp',
+    summary: {
+      es: 'Sistema de gestión de ahorro entre dos personas: una custodia el dinero de la otra y ambas consultan la misma información en tiempo real. Incluye app Android para el custodio, web móvil con Face ID para el titular y servidor propio.',
+      en: 'Savings management system for two people: one holds the other’s money and both see the same information in real time. It includes an Android app for the custodian, a mobile web app with Face ID for the account holder and a self-hosted server.',
+    },
+    details: {
+      es: [
+        'Los pedidos llegan como notificación y se responden sin abrir la app: «Ya envié», «Otro monto» (escrito en la propia notificación) o «Rechazar»; al tocarla se abre la app del banco que elija cada usuario.',
+        'Avisos en vivo sin Firebase: un servicio en primer plano conectado por Server-Sent Events, con reconexión y sin perder ni repetir avisos.',
+        'Web protegida con passkeys (WebAuthn): verificación de firmas ES256 y CBOR implementada en el servidor, con activación por enlace de un solo uso.',
+        'Gráficos propios sobre Canvas, sin bibliotecas externas (evolución del ahorro, flujo por día, gasto por categoría), reportes semanales y mensuales, y resúmenes automáticos en Discord.',
+        'Servidor en Python sin frameworks (SQLite, systemd, respaldos diarios) con instalador de un solo comando.',
+      ],
+      en: [
+        'Requests arrive as notifications and can be answered without opening the app: confirm the transfer, enter a different amount in the notification itself, or reject; tapping opens whichever banking app the user picked.',
+        'Live alerts without Firebase: a foreground service connected through Server-Sent Events, reconnecting without losing or repeating alerts.',
+        'Web app protected with passkeys (WebAuthn): ES256 signature and CBOR verification implemented on the server, enrolled through a one-time link.',
+        'Custom Canvas charts with no external libraries (savings over time, daily flow, spending by category), weekly and monthly reports, and automatic Discord summaries.',
+        'Framework-free Python server (SQLite, systemd, daily backups) with a one-command installer.',
+      ],
+    },
+  },
+  {
+    id: 'devcomponents',
+    name: 'DevComponents',
+    kind: { es: 'Biblioteca de componentes UI', en: 'UI component library' },
+    stack: ['Angular', 'TypeScript'],
+    summary: {
+      es: 'Biblioteca de componentes de interfaz reutilizables para proyectos Angular.',
+      en: 'Library of reusable interface components for Angular projects.',
+    },
+    details: {
+      es: ['Tabla avanzada con exportación a Excel, orden, filtros y paginación.', 'Evita reescribir la misma tabla en cada proyecto y mantiene un comportamiento uniforme.'],
+      en: ['Advanced table with Excel export, sorting, filters and pagination.', 'Avoids rewriting the same table in every project and keeps its behaviour consistent.'],
     },
   },
   {
     id: 'mediaflip',
     name: 'MediaFlip',
+    kind: { es: 'App de escritorio para un cliente', en: 'Desktop app for a client' },
     stack: ['C#', 'WinForms', 'FFmpeg'],
     shot: 'projects/mediaflip.webp',
     summary: {
-      es: 'App de escritorio para Windows hecha a pedido de un cliente que conocí por Discord: convierte animaciones Flash a GIF, WebP o APNG sin pérdida y videos a MP4 sin alterar sus colores.',
-      en: 'Windows desktop app built for a client I met on Discord: it converts Flash animations to lossless GIF, WebP or APNG and videos to MP4 without altering their colours.',
+      es: 'Aplicación de escritorio para Windows desarrollada por encargo de un cliente: convierte animaciones Flash a GIF, WebP o APNG sin pérdida y videos a MP4 sin alterar sus colores.',
+      en: 'Windows desktop application commissioned by a client: it converts Flash animations to lossless GIF, WebP or APNG and videos to MP4 without altering their colours.',
     },
     details: {
       es: [
-        'Hecha a medida para un cliente de Discord, mejorando cada versión a partir de sus pruebas reales.',
+        'Desarrollo a medida, con mejoras en cada versión a partir de las pruebas reales del cliente.',
         'Codificador GIF propio sin pérdida: colores exactos y tramado solo donde hace falta, sin bandas ni parpadeo.',
         'Conversión de video que conserva los colores originales y se reproduce bien en navegador, con modo de peso exacto.',
         'Portable: un solo .exe con interfaz por pestañas y también línea de comandos.',
       ],
       en: [
-        'Tailor-made for a client from Discord, iterating every version together based on their real-world tests.',
+        'Custom development, with every version refined through the client’s real-world tests.',
         'Custom lossless GIF encoder: exact colours and dithering only where needed, with no banding or flicker.',
         'Video conversion that keeps the original colours and plays well in browsers, with an exact-size mode.',
         'Portable: a single .exe with a tabbed UI and a command line.',
@@ -245,6 +245,7 @@ export const PROJECTS: {
   {
     id: 'helpcore',
     name: 'HelpCore',
+    kind: { es: 'Tickets sobre microservicios', en: 'Ticketing on microservices' },
     stack: ['Spring Boot', 'Microservicios', 'Redis'],
     summary: {
       es: 'Gestión de tickets para un instituto sobre 6 microservicios.',
@@ -267,7 +268,7 @@ export type Level = 'advanced' | 'intermediate' | 'basic';
 export type Area = 'backend' | 'frontend' | 'data' | 'mobile' | 'quality' | 'tools';
 
 export const LEVELS: { id: Level; score: number; name: L; desc: L }[] = [
-  { id: 'advanced', score: 3, name: { es: 'Avanzado', en: 'Advanced' }, desc: { es: 'Uso diario en producción, en sistemas bancarios.', en: 'Daily use in production banking systems.' } },
+  { id: 'advanced', score: 3, name: { es: 'Avanzado', en: 'Advanced' }, desc: { es: 'Uso diario en producción.', en: 'Daily use in production.' } },
   { id: 'intermediate', score: 2, name: { es: 'Intermedio', en: 'Intermediate' }, desc: { es: 'Experiencia real en proyectos y equipos.', en: 'Hands-on experience in real projects and teams.' } },
   { id: 'basic', score: 1, name: { es: 'Básico', en: 'Basic' }, desc: { es: 'Aplicado en tareas concretas; en crecimiento.', en: 'Applied to specific tasks; still growing.' } },
 ];
@@ -283,88 +284,126 @@ export const AREAS: Record<Area, L> = {
 
 /** icon: archivo en public/icons (devicon); glyph: símbolo cuando no hay logo. */
 export const SKILLS: { name: string; area: Area; level: Level; note?: L; icon?: string; glyph?: string }[] = [
-  { name: 'Java', area: 'backend', level: 'advanced', note: { es: 'Web Services sobre el motor transaccional', en: 'Web Services on the transaction engine' }, icon: 'java' },
-  { name: 'Spring Boot', area: 'backend', level: 'advanced', note: { es: 'Microservicios para BAC y Bancard', en: 'Microservices for BAC and Bancard' }, icon: 'spring' },
-  { name: 'Angular', area: 'frontend', level: 'advanced', note: { es: 'Frontends bancarios y DevComponents', en: 'Banking frontends and DevComponents' }, icon: 'angular' },
-  { name: 'SQL Server', area: 'data', level: 'advanced', note: { es: 'Optimización de consultas en SQL Server 2022', en: 'Query tuning on SQL Server 2022' }, icon: 'sqlserver' },
-  { name: 'TypeScript', area: 'frontend', level: 'advanced', icon: 'typescript' },
-  { name: 'Microservicios', area: 'backend', level: 'intermediate', note: { es: 'Gateway, Config, Registry (HelpCore)', en: 'Gateway, Config, Registry (HelpCore)' }, glyph: '{ }' },
-  { name: 'C# · ASP.NET', area: 'backend', level: 'intermediate', note: { es: 'Patrón CQRS para Banco de Chile', en: 'CQRS pattern for Banco de Chile' }, icon: 'csharp' },
-  { name: 'PHP', area: 'backend', level: 'intermediate', note: { es: 'Evolución de un CRM en producción', en: 'Evolved a production CRM' }, icon: 'php' },
+  { name: 'Java', area: 'backend', level: 'advanced', note: { es: 'Sistemas de inventario y gestión de tickets', en: 'Inventory and ticketing systems' }, icon: 'java' },
+  { name: 'Spring Boot', area: 'backend', level: 'advanced', note: { es: 'APIs y microservicios', en: 'APIs and microservices' }, icon: 'spring' },
+  { name: 'Angular', area: 'frontend', level: 'advanced', note: { es: 'Tableros, paneles y componentes reutilizables', en: 'Dashboards, panels and reusable components' }, icon: 'angular' },
+  { name: 'SQL Server', area: 'data', level: 'advanced', note: { es: 'Sistemas de gestión y reportes', en: 'Management systems and reports' }, icon: 'sqlserver' },
+  { name: 'TypeScript', area: 'frontend', level: 'advanced', note: { es: 'Aplicaciones web y bibliotecas de componentes', en: 'Web apps and component libraries' }, icon: 'typescript' },
+  { name: 'Microservicios', area: 'backend', level: 'intermediate', glyph: '{ }' },
+  { name: 'C# / ASP.NET', area: 'backend', level: 'intermediate', icon: 'csharp' },
+  { name: 'PHP', area: 'backend', level: 'intermediate', icon: 'php' },
   { name: 'JavaScript', area: 'frontend', level: 'intermediate', icon: 'javascript' },
-  { name: 'HTML · CSS', area: 'frontend', level: 'intermediate', icon: 'html5' },
-  { name: 'Canvas API', area: 'frontend', level: 'intermediate', note: { es: 'Inventario visual por coordenadas', en: 'Coordinate-based visual inventory' }, glyph: '◩' },
-  { name: 'Android', area: 'mobile', level: 'intermediate', note: { es: 'Mejora desplegada en 6 países', en: 'Feature rolled out in 6 countries' }, icon: 'android' },
+  { name: 'HTML / CSS', area: 'frontend', level: 'intermediate', icon: 'html5' },
+  { name: 'Canvas API', area: 'frontend', level: 'intermediate', glyph: '◩' },
+  { name: 'Android', area: 'mobile', level: 'intermediate', icon: 'android' },
   { name: 'SonarQube', area: 'quality', level: 'intermediate', icon: 'sonarqube' },
-  { name: 'OWASP', area: 'quality', level: 'intermediate', note: { es: 'Dependency-Check en los pases a producción', en: 'Dependency-Check before production releases' }, glyph: '⛨' },
-  { name: 'Git · Bitbucket', area: 'tools', level: 'intermediate', icon: 'git' },
-  { name: 'Jira · Confluence', area: 'tools', level: 'intermediate', icon: 'jira' },
-  { name: 'Redis', area: 'data', level: 'basic', note: { es: 'Servicio de notificaciones', en: 'Notification service' }, icon: 'redis' },
+  { name: 'OWASP', area: 'quality', level: 'intermediate', glyph: '⛨' },
+  { name: 'Git / Bitbucket', area: 'tools', level: 'intermediate', icon: 'git' },
+  { name: 'Jira / Confluence', area: 'tools', level: 'intermediate', icon: 'jira' },
+  { name: 'Redis', area: 'data', level: 'basic', icon: 'redis' },
   { name: 'Apache Ant', area: 'tools', level: 'basic', icon: 'apache' },
-  { name: 'Windows Server', area: 'tools', level: 'basic', note: { es: 'Despliegues', en: 'Deployments' }, icon: 'windows' },
-  { name: 'Figma', area: 'tools', level: 'basic', note: { es: 'Diseño UI/UX', en: 'UI/UX design' }, icon: 'figma' },
+  { name: 'Windows Server', area: 'tools', level: 'basic', icon: 'windows' },
+  { name: 'Figma', area: 'tools', level: 'basic', icon: 'figma' },
   { name: 'Postman', area: 'tools', level: 'intermediate', icon: 'postman' },
   { name: 'Docker', area: 'tools', level: 'basic', icon: 'docker' },
-  { name: 'Scrum', area: 'tools', level: 'intermediate', note: { es: 'Ceremonias con el cliente', en: 'Ceremonies with the client' }, glyph: '↻' },
-  { name: 'Lua · Jasonelle', area: 'mobile', level: 'basic', note: { es: 'Pantallas del POS Android', en: 'Android POS screens' }, icon: 'lua' },
+  { name: 'Scrum', area: 'tools', level: 'intermediate', glyph: '↻' },
+  { name: 'Lua / Jasonelle', area: 'mobile', level: 'basic', icon: 'lua' },
   { name: 'Linux', area: 'tools', level: 'intermediate', icon: 'linux' },
+  { name: 'Claude', area: 'tools', level: 'advanced', note: { es: 'Webs, apps y sistemas a medida', en: 'Custom websites, apps and systems' }, glyph: '✳' },
 ];
 
-export const SOFT_SKILLS: { glyph: string; name: L; desc: L }[] = [
+export const SOFT_SKILLS: { icon: IconName; name: L; desc: L }[] = [
   {
-    glyph: '⇄',
+    icon: 'globe',
     name: { es: 'Adaptabilidad', en: 'Adaptability' },
-    desc: { es: 'Aprendo rápido nuevas tecnologías y me adapto a distintos roles: desarrollo, soporte, análisis o liderazgo.', en: 'I learn new technologies fast and adapt to different roles: development, support, analysis or leadership.' },
+    desc: { es: "He sido desarrollador, analista funcional y jefe de sistemas. Cambiar de rol no me complica.", en: "I've been a developer, a functional analyst and a head of IT. Switching roles doesn't throw me off." },
   },
   {
-    glyph: '✓',
+    icon: 'case',
     name: { es: 'Autonomía y responsabilidad', en: 'Ownership' },
-    desc: { es: 'Cuando se me encarga algo, lo asumo de principio a fin y tomo decisiones con criterio y bien medidas.', en: 'When something is assigned to me I own it end to end, making sound, well-measured decisions.' },
+    desc: { es: "Estimo mis desarrollos, los programo y los acompaño hasta producción.", en: "I estimate my developments, code them and see them through to production." },
   },
   {
-    glyph: '“ ”',
+    icon: 'mail',
     name: { es: 'Comunicación', en: 'Communication' },
-    desc: { es: 'Priorizo una comunicación clara para aterrizar las ideas en puntos concretos y que todos sepan qué sigue.', en: 'I value clear communication to turn ideas into concrete points so everyone knows what comes next.' },
+    desc: { es: "Hablo directamente con quien va a usar el sistema. Prefiero preguntar de más que entregar algo que no necesitaba.", en: "I talk directly to the people who will use the system. I'd rather ask one question too many than deliver something they didn't need." },
   },
   {
-    glyph: '↗',
+    icon: 'star',
     name: { es: 'Proactividad', en: 'Initiative' },
-    desc: { es: 'Si veo algo que se puede mejorar, no espero a que me lo pidan: propongo la solución y la llevo a cabo.', en: "If I see something that can be improved, I don't wait to be asked: I propose a fix and make it happen." },
+    desc: { es: "En un call center hice un sistema para que los asesores vieran su puntaje y sus bonos. Nadie me lo había pedido.", en: "At a call center I built a system so agents could check their scores and bonuses. Nobody had asked me to." },
   },
   {
-    glyph: '⚙',
+    icon: 'tools',
     name: { es: 'Resolución de problemas', en: 'Problem solving' },
-    desc: { es: 'Analizo cada problema con calma, incluso bajo presión, hasta dar con la causa real y resolverlo de raíz.', en: 'I analyse every problem calmly, even under pressure, until I find the real cause and fix it at the root.' },
+    desc: { es: "He resuelto incidencias críticas en producción. Busco la causa antes de tocar el código.", en: "I've solved critical incidents in production. I look for the cause before touching the code." },
   },
   {
-    glyph: '⁂',
+    icon: 'user',
     name: { es: 'Trabajo en equipo y liderazgo', en: 'Teamwork & leadership' },
-    desc: { es: 'Me gusta compartir lo que sé, apoyar al equipo y coordinar a otros para llegar juntos al objetivo.', en: 'I like sharing what I know, supporting the team and coordinating others to reach the goal together.' },
+    desc: { es: "Coordiné un equipo de tres para crear StockTrace y tuve un asistente a cargo como jefe de sistemas.", en: "I coordinated a team of three to build StockTrace and supervised an assistant as head of IT." },
   },
 ];
 
-export const STATS: { value: string; label: L }[] = [
-  { value: '1500+', label: { es: 'Commits enviados', en: 'Commits pushed' } },
-  { value: '2', label: { es: 'Clientes', en: 'Clients' } },
-  { value: '+8', label: { es: 'Aplicaciones creadas', en: 'Applications built' } },
-  { value: '∞', label: { es: 'Caricias a mi perro', en: 'Belly rubs for my dog' } },
+/** Hitos de «Sobre mí» (sustituye a las cifras). */
+export const PATH: { year: string; icon: IconName; title: L; place?: string }[] = [
+  { year: '2022', icon: 'code', title: { es: 'Primeras líneas de código, con cursos gratuitos', en: 'First lines of code, with free courses' } },
+  { year: '2023', icon: 'book', title: { es: 'Computación e Informática + inglés', en: 'Computer Science & IT + English' }, place: 'Cibertec, WeTALK' },
+  { year: '2023', icon: 'case', title: { es: 'Primeras prácticas, en el 2.º ciclo', en: 'First internship, in my 2nd term' }, place: 'BC Digital Services' },
+  { year: '2025', icon: 'star', title: { es: 'Técnico titulado, tercio superior', en: 'Graduated technician, top third' }, place: 'Cibertec' },
+  { year: '2027', icon: 'book', title: { es: 'Bachiller en Ingeniería de Sistemas (en curso)', en: 'Bachelor in Systems Engineering (in progress)' }, place: 'Cibertec' },
 ];
 
-export const EDUCATION: { title: L; place: string; period?: string }[] = [
-  { title: { es: 'Bachiller en Ingeniería de Sistemas (en curso)', en: 'Bachelor in Systems Engineering (in progress)' }, place: 'Cibertec', period: '— 2027' },
-  { title: { es: 'Técnico en Computación e Informática · tercio superior', en: 'Computer Science & IT technician · top third' }, place: 'Cibertec', period: '2023 — 2025' },
-  { title: { es: 'Inglés intermedio · Nivel 5', en: 'Intermediate English · Level 5' }, place: 'WeTALK' },
-];
 
 export const STATEMENT: L = {
-  es: 'Soy Carlos Arenas, tengo 21 años y vivo la tecnología: me gusta crear, aprender y no quedarme quieto.',
-  en: "I'm Carlos Arenas, I'm 21 and I live technology: I love to build, to learn and to keep moving.",
+  es: 'Todo empezó por querer cambiar un videojuego.',
+  en: 'It all started with wanting to change a video game.',
 };
+
+/** Portada: saludo, rol, presentación y lo que hago ahora. */
+export const HERO = {
+  title: { es: 'Hola, soy Carlos', en: "Hi, I'm Carlos" } as L,
+  role: { es: 'Desarrollador full stack en Lima, Perú', en: 'Full stack developer in Lima, Peru' } as L,
+  /** [antes, lo destacado, después] */
+  lede: {
+    es: [
+      'Empecé queriendo modificar videojuegos y hoy hago sistemas, webs y apps que otras personas usan en su trabajo. ',
+      'Me gusta hablar con quien tiene el problema, entenderlo y quedarme hasta que funcione',
+      '. Y si algo no lo sé, lo aprendo.',
+    ],
+    en: [
+      'I started out wanting to mod video games, and today I build systems, websites and apps that other people use at work. ',
+      'I like talking to whoever has the problem, understanding it and staying until it works',
+      ". And if I don't know something, I learn it.",
+    ],
+  } as L<string[]>,
+};
+
+/** La caja «perfil»: lo que un reclutador quiere saber de un vistazo. Los dos primeros datos van en grande. */
+export const KEY_FACTS: { label: L; value: L; sub?: L }[] = [
+  { label: { es: 'Último puesto', en: 'Latest role' }, value: { es: 'Programador I', en: 'Developer I' }, sub: { es: 'Hiper S.A.', en: 'Hiper S.A.' } },
+  { label: { es: 'Modalidad', en: 'Work mode' }, value: { es: 'Remoto', en: 'Remote' } },
+];
+export const NOW: { icon: IconName; label: L; value?: L; chips?: string[] }[] = [
+  { icon: 'clock', label: { es: 'Experiencia', en: 'Experience' }, value: { es: 'Más de 3 años', en: 'More than 3 years' } },
+  { icon: 'keys', label: { es: 'Uso a diario', en: 'Daily stack' }, chips: ['Java', 'Spring Boot', 'Angular', 'SQL Server', 'Android', 'Claude'] },
+  { icon: 'book', label: { es: 'Estudios', en: 'Studies' }, value: { es: 'Ingeniería de Sistemas en Cibertec (2027)', en: 'Systems Engineering at Cibertec (2027)' } },
+  { icon: 'globe', label: { es: 'Idiomas', en: 'Languages' }, value: { es: 'Español nativo, inglés intermedio', en: 'Native Spanish, intermediate English' } },
+];
 
 export const UI = {
   es: {
+    tabs: { hello: 'hola.txt', now: 'perfil.txt', work: 'proyectos/', about: 'sobre-mi.txt', exp: 'experiencia.txt', skills: 'habilidades.txt', contact: 'contacto.txt' },
+    toDark: 'Cambiar a modo oscuro',
+    toLight: 'Cambiar a modo claro',
+    menu: 'Menú',
+    seeAll: 'ver todos',
     nav: { about: 'Sobre mí', exp: 'Experiencia', projects: 'Proyectos', stack: 'Habilidades', contact: 'Contacto' },
-    available: 'Disponible para nuevos proyectos',
+    available: 'Abierto a nuevas oportunidades',
+    write2: 'Escríbeme',
+    cvMine: 'Descargar mi CV',
+    hint: 'Arrastra las hojas para barajarlas o haz clic en una para verla.',
+    folder: 'Proyectos',
     aboutKicker: 'Sobre mí',
     cv: 'Descargar CV',
     expKicker: 'Trayectoria',
@@ -375,7 +414,7 @@ export const UI = {
     stackKicker: 'Lo que sé hacer',
     skillsTitle: 'Habilidades',
     hardTitle: 'Técnicas',
-    softTitle: 'Blandas',
+    softTitle: 'Cómo trabajo',
     all: 'Todas',
     contactKicker: 'Contacto',
     contactTitle: '¿Hablamos?',
@@ -391,10 +430,56 @@ export const UI = {
     private: 'Privado',
     highlights: 'Lo más destacado',
     next: 'Siguiente proyecto',
+    daily: 'Uso diario',
+    alsoUsed: 'También he trabajado con',
+    blog: {
+      title: 'Blog',
+      pageTitle: 'Blog · Carlos Arenas',
+      intro: 'Lo que pasa en mi vida: trabajo, proyectos, aventuras, lo que aprendo y lo que vivo fuera de la pantalla.',
+      min: 'min de lectura',
+      all: 'Todo el blog',
+      topics: { trabajo: 'Trabajo', vida: 'Vida', todo: 'Todo' },
+      topicsLabel: 'Filtrar por tema',
+      newer: 'Más reciente',
+      older: 'Anterior',
+      onlyEs: 'Esta publicación solo está en español.',
+      soonTab: 'pronto.txt',
+      soon: 'Todavía no hay publicaciones. La primera llega pronto.',
+      timeline: 'linea-de-tiempo/',
+      timelineTitle: 'Todas las publicaciones',
+      recentTab: 'recientes.txt',
+      recent: 'Publicaciones recientes',
+      archiveTab: 'archivo/',
+      archive: 'Archivo por año y mes',
+      showing: 'Mostrando',
+      clear: 'Ver todo',
+      tocTab: 'En esta publicación',
+      tocTitle: 'En esta publicación',
+    },
+    skip: 'Saltar al contenido',
+    expTitle2: 'Experiencia',
+    projTitle2: 'Proyectos',
+    skillsTitle2: 'Habilidades',
+    more: 'Ver más',
+    less: 'Ver menos',
+    pathTitle: 'El camino',
+    pet: 'Acariciar al perro',
+    pageTitle: 'Carlos Arenas · Desarrollador Full Stack',
+    pageDesc: 'Carlos Arenas, desarrollador full stack en Lima, Perú. Desarrollo sistemas, webs y apps de principio a fin, en equipo o a medida para cada negocio.',
+    lost: { tab: '404.txt', title: 'Esta página no existe', text: 'El enlace está roto o la página cambió de sitio. Desde la portada puedes ver todo.', home: 'Ir a la portada' },
   },
   en: {
+    tabs: { hello: 'hello.txt', now: 'profile.txt', work: 'projects/', about: 'about-me.txt', exp: 'experience.txt', skills: 'skills.txt', contact: 'contact.txt' },
+    toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode',
+    menu: 'Menu',
+    seeAll: 'see all',
     nav: { about: 'About', exp: 'Experience', projects: 'Projects', stack: 'Skills', contact: 'Contact' },
-    available: 'Available for new projects',
+    available: 'Open to new opportunities',
+    write2: 'Write to me',
+    cvMine: 'Download my CV',
+    hint: 'Drag the sheets to shuffle them, or click one to open it.',
+    folder: 'Projects',
     aboutKicker: 'About',
     cv: 'Download CV',
     expKicker: 'Career',
@@ -405,7 +490,7 @@ export const UI = {
     stackKicker: 'What I bring',
     skillsTitle: 'Skills',
     hardTitle: 'Technical',
-    softTitle: 'Soft',
+    softTitle: 'How I work',
     all: 'All',
     contactKicker: 'Contact',
     contactTitle: "Let's talk",
@@ -421,5 +506,42 @@ export const UI = {
     private: 'Private',
     highlights: 'Highlights',
     next: 'Next project',
+    daily: 'Daily use',
+    alsoUsed: 'I have also worked with',
+    blog: {
+      title: 'Blog',
+      pageTitle: 'Blog · Carlos Arenas',
+      intro: 'What happens in my life: work, projects, adventures, what I learn and what I live away from the screen.',
+      min: 'min read',
+      all: 'All posts',
+      topics: { trabajo: 'Work', vida: 'Life', todo: 'All' },
+      topicsLabel: 'Filter by topic',
+      newer: 'Newer',
+      older: 'Older',
+      onlyEs: 'This post is only available in Spanish.',
+      soonTab: 'soon.txt',
+      soon: 'No posts yet. The first one is coming soon.',
+      timeline: 'timeline/',
+      timelineTitle: 'All posts',
+      recentTab: 'recent.txt',
+      recent: 'Recent posts',
+      archiveTab: 'archive/',
+      archive: 'Archive by year and month',
+      showing: 'Showing',
+      clear: 'Show all',
+      tocTab: 'In this post',
+      tocTitle: 'In this post',
+    },
+    skip: 'Skip to content',
+    expTitle2: 'Experience',
+    projTitle2: 'Projects',
+    skillsTitle2: 'Skills',
+    more: 'Show more',
+    less: 'Show less',
+    pathTitle: 'The path',
+    pet: 'Pet the dog',
+    pageTitle: 'Carlos Arenas · Full Stack Developer',
+    pageDesc: 'Carlos Arenas, full stack developer in Lima, Peru. I build systems, websites and apps end to end, as part of a team or tailored to each business.',
+    lost: { tab: '404.txt', title: "This page doesn't exist", text: 'The link is broken or the page has moved. You can find everything from the home page.', home: 'Go to the home page' },
   },
 };

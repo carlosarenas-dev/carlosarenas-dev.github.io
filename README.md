@@ -1,22 +1,28 @@
 # Portfolio — Carlos Arenas
 
-Portfolio interactivo de **Carlos Arenas**, desarrollador Full Stack.
-🔗 **https://carlosarenas-dev.github.io**
+Portfolio de **Carlos Arenas**, desarrollador Full Stack: **https://carlosarenas-dev.github.io**
 
-La portada es un teclado 3D con física: las teclas forman el nombre, se pueden empujar con el cursor y la tecla ↵ lleva al resto de la página. Cada sección ocupa una pantalla y se recorre con un desplazamiento por secciones: sobre mí, experiencia, proyectos (con vista previa que sigue al cursor y página de detalle), habilidades técnicas y blandas, y contacto. Bilingüe (ES/EN) y adaptado a móvil.
+![Portada del portfolio](docs/portada.png)
+
+Incluye perfil, experiencia, proyectos con página de detalle, habilidades, contacto y un blog. Bilingüe (ES/EN), con modo claro y oscuro y adaptado a móvil.
 
 ## Tecnologías
+
 - **Angular 21** (standalone, zoneless, signals)
-- **Three.js**: teclas 3D de la portada y fondo de puntos animado con shaders
-- **cannon-es**: física de las teclas
-- **GSAP** (ScrollTrigger, SplitText): entradas de secciones, textos y transiciones entre páginas
-- **Lenis**: desplazamiento suave y por secciones
+- **GSAP** (ScrollTrigger, SplitText): entradas de secciones y textos
+- **Lenis**: desplazamiento suave
+- **marked** y **sharp**: convierten las publicaciones en Markdown a HTML y las fotos a WebP sin metadatos
 - **GitHub Actions + GitHub Pages**: despliegue automático en cada push a `main`
 
 ## Ejecutar en local
+
 ```bash
 npm install
-npx ng serve   # http://localhost:4200
+npm start   # http://localhost:4200
 ```
 
-El contenido (perfil, experiencia, proyectos y habilidades) está en `src/app/content.ts`; las capturas de proyectos, en `public/projects/`.
+## Contenido
+
+- Perfil, experiencia, proyectos y habilidades: `src/app/content.ts`
+- Capturas de proyectos: `public/projects/`
+- Publicaciones del blog: `blog/` (instrucciones en `blog/README.md`)

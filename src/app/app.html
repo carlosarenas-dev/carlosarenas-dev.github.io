@@ -1,26 +1,33 @@
-<header class="nav" [class.hide]="hidden()">
-  <button type="button" class="logo" (click)="home()" [attr.aria-label]="name">
-    <span class="lname">{{ name }}</span>
-  </button>
-  <nav class="links">
-    @for (l of links; track l.id) {
-      <button type="button" (click)="nav(l.anchor)">{{ t().nav[l.id] }}</button>
-    }
-  </nav>
-  <button type="button" class="lang" (click)="site.toggleLang()" [attr.aria-label]="'Idioma / Language'" magnetic="0.25">
-    <span [class.on]="site.lang() === 'es'">ES</span><span [class.on]="site.lang() === 'en'">EN</span>
-  </button>
-  <button type="button" class="burger" (click)="toggleMenu()" [class.x]="menu()" aria-label="Menú">
-    <i></i><i></i>
-  </button>
+<a class="skip" href="#contenido" (click)="$event.preventDefault(); skip()">{{ t().skip }}</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/#inicio" (click)="$event.preventDefault(); home()">Carlos Arenas<em>.</em></a>
+    <nav class="links">
+      @for (l of links; track l.id) {
+        <a [href]="'/#' + l.anchor" (click)="$event.preventDefault(); nav(l.anchor)">{{ t().nav[l.id] }}</a>
+      }
+    </nav>
+    <a class="blog-tab" href="/blog" [class.on]="inBlog()" (click)="$event.preventDefault(); toBlog()"><ui-icon name="book" class="s" />blog/</a>
+    <button type="button" class="btn sm" (click)="site.toggleLang()" aria-label="Idioma / Language">
+      <ui-icon name="globe" class="s" />{{ site.lang() === 'es' ? 'EN' : 'ES' }}
+    </button>
+    <button type="button" class="btn sm" (click)="site.toggleTheme()" [attr.aria-label]="site.theme() === 'light' ? t().toDark : t().toLight">
+      <ui-icon [name]="site.theme() === 'light' ? 'moon' : 'sun'" class="s" />
+    </button>
+    <button type="button" class="btn sm burger" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" [attr.aria-label]="t().menu">
+      <ui-icon [name]="menu() ? 'close' : 'menu'" class="s" />
+    </button>
+  </div>
+  @if (menu()) {
+    <nav class="drop">
+      @for (l of links; track l.id) {
+        <a [href]="'/#' + l.anchor" (click)="$event.preventDefault(); nav(l.anchor)">{{ t().nav[l.id] }}</a>
+      }
+      <a class="drop-blog" href="/blog" (click)="$event.preventDefault(); toBlog()"><ui-icon name="book" class="s" />blog/</a>
+    </nav>
+  }
 </header>
 
-<div class="overlay" #overlay>
-  @for (l of links; track l.id) {
-    <button type="button" (click)="nav(l.anchor)">{{ t().nav[l.id] }}</button>
-  }
-</div>
-
-<router-outlet />
+<main id="contenido" tabindex="-1"><router-outlet /></main>
 
 <div class="curtain" #curtain aria-hidden="true"></div>

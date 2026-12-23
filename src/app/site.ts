@@ -1,4 +1,5 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,11 +13,16 @@ export const TOUCH = typeof matchMedia !== 'undefined' && matchMedia('(pointer: 
 @Injectable({ providedIn: 'root' })
 export class Site {
   private readonly router = inject(Router);
+  private readonly titleSvc = inject(Title);
+  private readonly meta = inject(Meta);
+  static readonly ORIGIN = 'https://carlosarenas-dev.github.io';
 
   readonly lang = signal<Lang>(this.initialLang());
   readonly t = computed(() => UI[this.lang()]);
-  /** La caída de las teclas solo se ve la primera vez. */
-  introPlayed = false;
+  /** Claro u oscuro: lo que eligió la persona o, si no eligió, lo de su sistema. */
+  readonly theme = signal<'light' | 'dark'>(this.initialTheme());
+  /** Caricias al perro en esta visita. */
+  readonly pets = signal(0);
   /** Sección a la que ir al volver a la portada. */
   pendingAnchor: string | null = null;
 
@@ -29,6 +35,7 @@ export class Site {
   private snapping = false;
   private lastWheel = 0;
   private quietNeeded = false;
+  private lastDelta = 0;
   static readonly SNAP_DURATION = 1.1;
   /** Arranca y frena con suavidad (sin el golpe seco del ease-out fuerte). */
   static readonly SNAP_EASE = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -38,6 +45,39 @@ export class Site {
       const l = this.lang();
       document.documentElement.lang = l;
     });
+    effect(() => {
+      document.documentElement.dataset['theme'] = this.theme();
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', this.theme() === 'dark' ? '#141311' : '#e6e2db');
+    });
+  }
+
+  /** Título, descripción y URL canónica de la página actual (buscadores y vistas previas al compartir). */
+  setPage(title: string, description: string, path: string, index = true, image = '/og.png') {
+    const url = Site.ORIGIN + path;
+    this.titleSvc.setTitle(title);
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: title });
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ property: 'og:url', content: url });
+    this.meta.updateTag({ property: 'og:image', content: Site.ORIGIN + image });
+    if (index) this.meta.removeTag('name="robots"');
+    else this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+  }
+
+  private initialTheme(): 'light' | 'dark' {
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {}
+    return typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  toggleTheme() {
+    this.theme.update((t) => (t === 'light' ? 'dark' : 'light'));
+    try {
+      localStorage.setItem('theme', this.theme());
+    } catch {}
   }
 
   /** Siempre arranca en español; el inglés es solo para quien lo elige en esa visita. */
@@ -75,17 +115,22 @@ export class Site {
   private readonly onWheel = (e: WheelEvent) => {
     if (e.ctrlKey || !this.stops) return;
     e.preventDefault();
+    // Firefox puede medir en líneas o páginas: todo a píxeles
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
     const now = performance.now();
     const gap = now - this.lastWheel;
+    const prev = this.lastDelta;
     this.lastWheel = now;
-    if (this.snapping || this.busy) return;
-    // la inercia del trackpad sigue mandando eventos tras llegar: se espera a una pausa antes del siguiente salto
+    this.lastDelta = Math.abs(dy);
+    if (this.snapping || this.busy || dy === 0) return;
+    // tras un salto, la inercia del trackpad sigue mandando eventos cada vez más débiles:
+    // se ignoran, salvo que haya una pausa o el gesto vuelva a crecer (un gesto nuevo)
     if (this.quietNeeded) {
-      if (gap < 160) return;
+      const fresh = gap > 120 || (Math.abs(dy) > prev * 1.6 && Math.abs(dy) > 12);
+      if (!fresh) return;
       this.quietNeeded = false;
     }
-    if (Math.abs(e.deltaY) < 4) return;
-    this.step(e.deltaY > 0 ? 1 : -1);
+    this.step(dy > 0 ? 1 : -1);
   };
 
   private readonly onKey = (e: KeyboardEvent) => {
@@ -123,12 +168,12 @@ export class Site {
     }
   }
 
-  scrollTo(target: string | number, immediate = false) {
+  scrollTo(target: string | number, immediate = false, offset = 0) {
     const el = typeof target === 'string' ? document.getElementById(target) : null;
     if (typeof target === 'string' && !el) return;
     // tras cambiar de página el alto guardado por Lenis es el de la anterior: hay que recalcularlo
     this.lenis?.resize();
-    if (this.lenis) this.lenis.scrollTo(el ?? (target as number), { offset: 0, duration: Site.SNAP_DURATION, easing: Site.SNAP_EASE, immediate, force: true });
+    if (this.lenis) this.lenis.scrollTo(el ?? (target as number), { offset, duration: Site.SNAP_DURATION, easing: Site.SNAP_EASE, immediate, force: true });
     else if (el) el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' });
     else window.scrollTo({ top: target as number });
   }

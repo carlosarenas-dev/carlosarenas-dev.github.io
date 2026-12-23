@@ -24,8 +24,16 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx ng build
-      - run: cp dist/portfolio/browser/index.html dist/portfolio/browser/404.html
+      - run: npm run build
+      # GitHub Pages no conoce las rutas de Angular: cada página del sitemap recibe su propia copia
+      # de index.html (responde 200 y se indexa); cualquier otra URL cae en 404.html (responde 404).
+      - name: Rutas estáticas y 404
+        working-directory: dist/portfolio/browser
+        run: |
+          cp index.html 404.html
+          for path in $(grep -oE 'github.io/(proyecto|blog)[a-z0-9/-]*' sitemap.xml | sed 's|github.io/||'); do
+            mkdir -p "$path" && cp index.html "$path/index.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/portfolio/browser

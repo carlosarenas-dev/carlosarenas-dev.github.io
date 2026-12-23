@@ -1,49 +1,55 @@
 @let l = L();
 @let pr = p();
 <article class="page">
-  <button type="button" class="back" (click)="backToList()">← {{ t().projectsBack }}</button>
-  @for (_ of [pr.id]; track _) {
-    <h1 class="name">{{ pr.name }}</h1>
-  }
-  <div class="meta">
-    <div>
-      <span class="k">{{ t().stackLabel }}</span>
-      <span class="v">{{ pr.stack.join(' · ') }}</span>
-    </div>
-    <div>
-      <span class="k">{{ t().linkLabel }}</span>
-      @if (pr.demo) {
-        <a class="v link" [href]="pr.demo" target="_blank" rel="noopener">{{ t().demo }} ↗</a>
-      }
-      @if (pr.url) {
-        <a class="v link" [href]="pr.url" target="_blank" rel="noopener">{{ t().repo }} ↗</a>
-      } @else {
-        <span class="v">{{ t().private }}</span>
-      }
-    </div>
-    <div class="num">0{{ index() + 1 }} / 0{{ total }}</div>
-  </div>
+  <button type="button" class="btn sm back" (click)="backToList()"><ui-icon name="back" class="s" />{{ t().projectsBack }}</button>
 
-  <div class="cover" [class.shot]="!!pr.shot">
-    @if (img()) {
+  <section class="box head">
+    <span class="tab"><ui-icon name="folder" />{{ t().tabs.work }}{{ pr.id }}</span>
+    <div class="body">
+      <h1>{{ pr.name }}</h1>
+      <p class="kind">{{ pr.kind[l] }}</p>
+      <div class="meta">
+        <span class="k">{{ t().stackLabel }}</span>
+        <span class="chips">
+          @for (s of pr.stack; track s) {
+            <span class="chip">{{ s }}</span>
+          }
+        </span>
+      </div>
+      <div class="links">
+        @if (pr.demo) {
+          <a class="btn main" [href]="pr.demo" target="_blank" rel="noopener"><ui-icon name="link" />{{ t().demo }}</a>
+        }
+        @if (pr.url) {
+          <a class="btn" [href]="pr.url" target="_blank" rel="noopener"><ui-icon name="code" />{{ t().repo }}</a>
+        }
+        @if (!pr.demo && !pr.url) {
+          <span class="chip">{{ t().private }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (img()) {
+    <div class="box cover">
       <img [src]="img()" [alt]="pr.name" />
-    }
-  </div>
+    </div>
+  }
 
-  <div class="body">
-    <p class="summary" data-reveal>{{ pr.summary[l] }}</p>
-    <div class="hl" data-reveal>
-      <span class="k">{{ t().highlights }}</span>
+  <section class="box detail">
+    <span class="tab"><ui-icon name="star" />{{ t().highlights }}</span>
+    <div class="body">
+      <p class="summary">{{ pr.summary[l] }}</p>
       <ul>
         @for (d of pr.details[l]; track $index) {
           <li>{{ d }}</li>
         }
       </ul>
     </div>
-  </div>
+  </section>
 
-  <a class="next" [href]="'/proyecto/' + next().id" (click)="$event.preventDefault(); go(next().id)" data-reveal>
+  <a class="btn next" [href]="'/proyecto/' + next().id" (click)="$event.preventDefault(); go(next().id)">
     <span class="k">{{ t().next }}</span>
-    <span class="nn">{{ next().name }} <span class="arr" magnetic="0.3">→</span></span>
+    <span class="nn">{{ next().name }} <ui-icon name="arrow" /></span>
   </a>
 </article>

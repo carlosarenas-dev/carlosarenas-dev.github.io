@@ -1,16 +1,14 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, inject, input, signal, effect } from '@angular/core';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import { PROJECTS } from '../content';
 import { fontsReady, projectImage } from '../gl/project-image';
 import { ACCENT } from '../home/home';
 import { REDUCED, Site } from '../site';
-import { MagneticDirective } from '../ui/magnetic';
+import { Icon } from '../ui/icon';
 
 @Component({
   selector: 'app-project',
-  imports: [MagneticDirective],
+  imports: [Icon],
   templateUrl: './project.html',
   styleUrl: './project.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,40 +24,50 @@ export class ProjectComponent {
   readonly p = computed(() => PROJECTS[this.index()]);
   readonly next = computed(() => PROJECTS[(this.index() + 1) % PROJECTS.length]);
   readonly img = signal('');
-  readonly total = PROJECTS.length;
-
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private ctx?: gsap.Context;
+  private fonts = false;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private shown = '';
 
   constructor() {
     effect(() => {
-      this.id();
-      untracked(() => this.ctx && requestAnimationFrame(() => this.animate()));
+      const p = this.p();
+      this.site.setPage(`${p.name} · ${p.kind[this.L()]} · Carlos Arenas`, p.summary[this.L()], '/proyecto/' + p.id);
+    });
+    // al pasar al siguiente proyecto cambia la imagen
+    effect(() => {
+      const p = this.p();
+      this.img.set(p.shot ?? (this.fonts ? projectImage(p.id, ACCENT) : ''));
+    });
+    // cada vez que se muestra un proyecto, sus cajas entran como en la portada
+    const destroyRef = inject(DestroyRef);
+    effect(() => {
+      const id = this.p().id;
+      if (!this.fonts || id === this.shown) return;
+      this.shown = id;
+      requestAnimationFrame(() => this.enter());
     });
     afterNextRender(async () => {
       await fontsReady();
+      this.fonts = true;
+      this.shown = this.p().id;
       this.img.set(this.p().shot ?? projectImage(this.p().id, ACCENT));
-      this.animate();
+      this.enter();
     });
-    inject(DestroyRef).onDestroy(() => this.ctx?.revert());
+    destroyRef.onDestroy(() => gsap.killTweensOf(this.host.querySelectorAll('*')));
   }
 
-  private animate() {
-    this.ctx?.revert();
-    this.img.set(this.p().shot ?? projectImage(this.p().id, ACCENT));
-    this.ctx = gsap.context(() => {
-      if (REDUCED) return;
-      const split = SplitText.create('.name', { type: 'chars', mask: 'chars' });
-      gsap.from(split.chars, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.03, delay: 0.25 });
-      gsap.from('.meta > *, .back', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.06, delay: 0.5 });
-      gsap.from('.cover', { clipPath: 'inset(100% 0 0 0 round 28px)', duration: 1.4, ease: 'expo.inOut', delay: 0.4 });
-      gsap.from('.cover img', { scale: 1.3, duration: 1.8, ease: 'expo.out', delay: 0.4 });
-      gsap.to('.cover img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.cover', start: 'top bottom', end: 'bottom top', scrub: true } });
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) =>
-        gsap.from(el, { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
-      );
-    }, this.host.nativeElement);
-    ScrollTrigger.refresh();
+  /** Las cajas se despegan del papel, la pestaña brota y la lista entra en cascada. */
+  private enter() {
+    if (REDUCED) return;
+    const q = (s: string) => [...this.host.querySelectorAll<HTMLElement>(s)];
+    const calm = q('.btn');
+    calm.forEach((el) => (el.style.transition = 'none'));
+    gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => calm.forEach((el) => (el.style.transition = '')) })
+      .from(q('.box'), { x: 6, y: 6, '--lift': '0px', opacity: 0, duration: 0.55, stagger: 0.1 })
+      .from(q('.tab'), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.4, ease: 'back.out(3)', stagger: 0.1 }, '<0.15')
+      .from(q('h1, .kind, .meta, .links'), { y: 14, opacity: 0, duration: 0.45, stagger: 0.06 }, '<0.05')
+      .from(q('.detail li'), { x: -12, opacity: 0, duration: 0.4, stagger: 0.05 }, '<0.2')
+      .from(q('.back, .next'), { opacity: 0, duration: 0.4 }, '<');
   }
 
   go(id: string) {

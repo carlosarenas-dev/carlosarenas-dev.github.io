@@ -1,31 +1,19 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  afterNextRender,
-  effect,
-  inject,
-  signal,
-  untracked,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { AREAS, Area, EXPERIENCE, LEVELS, PROFILE, PROJECTS, SKILLS, SOFT_SKILLS, STATEMENT, STATS } from '../content';
+import { AREAS, Area, EXPERIENCE, HERO, KEY_FACTS, NOW, PATH, PROFILE, PROJECTS, SKILLS, SOFT_SKILLS, STATEMENT } from '../content';
 import { fontsReady, projectImage } from '../gl/project-image';
-import { KeysScene } from '../hero/keys-scene';
-import { BgScene } from '../gl/bg-scene';
-import { REDUCED, Site, TOUCH } from '../site';
-import { MagneticDirective } from '../ui/magnetic';
+import { REDUCED, Site } from '../site';
+import { DogComponent } from '../ui/dog';
+import { Icon } from '../ui/icon';
 
-export const ACCENT = '#ff3b30';
+export const ACCENT = '#c8102e';
 const LEVEL_RANK = { advanced: 0, intermediate: 1, basic: 2 } as const;
 
 @Component({
   selector: 'app-home',
-  imports: [MagneticDirective],
+  imports: [Icon, DogComponent],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,266 +22,171 @@ export class HomeComponent {
   readonly site = inject(Site);
   readonly t = this.site.t;
   readonly L = this.site.lang;
-  readonly touch = TOUCH;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly profile = PROFILE;
+  readonly hero = HERO;
+  readonly now = NOW;
+  readonly keyFacts = KEY_FACTS;
   readonly statement = STATEMENT;
-  readonly stats = STATS;
+  readonly path = PATH;
   readonly experience = EXPERIENCE;
   readonly projects = PROJECTS;
-  readonly levels = LEVELS;
-  /** Técnicas agrupadas por área (Backend, Frontend…); dentro, las de nivel avanzado primero. */
+  /** En la portada, los que tienen captura real. */
+  readonly featured = PROJECTS.filter((p) => p.shot).slice(0, 2);
+  /** Técnicas agrupadas por área; dentro, las de uso diario primero. */
   readonly groups = (Object.keys(AREAS) as Area[]).map((id) => ({
     id,
     name: AREAS[id],
-    skills: SKILLS.filter((s) => s.area === id).sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level]),
+    skills: SKILLS.filter((s) => s.area === id && s.level !== 'advanced').sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level]),
   }));
+  /** Lo que uso a diario, con contexto. */
+  readonly daily = SKILLS.filter((s) => s.level === 'advanced');
   readonly softSkills = SOFT_SKILLS;
+  /** La historia de «Sobre mí»: lo que va entre ** se resalta. */
+  readonly bio = computed(() =>
+    PROFILE.bio[this.L()].map((p) => p.split('**').map((text, i) => ({ text, hi: i % 2 === 1 }))),
+  );
 
+  private ready = false;
   readonly openJob = signal(0);
-  readonly hovered = signal<string | null>(null);
   readonly copied = signal(false);
-  readonly images = signal<Record<string, string>>({});
-
-  private readonly heroEl = viewChild.required<ElementRef<HTMLElement>>('hero');
-  private readonly stageEl = viewChild.required<ElementRef<HTMLElement>>('stage');
-  private readonly previewEl = viewChild.required<ElementRef<HTMLElement>>('preview');
-  private readonly bgEl = viewChild.required<ElementRef<HTMLElement>>('bg');
-  private bg?: BgScene;
-  private readonly jobCard = viewChild.required<ElementRef<HTMLElement>>('jobCard');
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private scene?: KeysScene;
-  private ctx?: gsap.Context;
-  private textCtx?: gsap.Context;
+  readonly images = signal<Record<string, string>>(Object.fromEntries(PROJECTS.filter((p) => p.shot).map((p) => [p.id, p.shot!])));
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-
-    // al cambiar de idioma, los textos partidos se vuelven a animar
+    effect(() => this.site.setPage(this.t().pageTitle, this.t().pageDesc, '/'));
+    // al cambiar de idioma cambian los altos: se vuelve a ajustar
     effect(() => {
       this.L();
-      untracked(() => {
-        if (this.ctx) requestAnimationFrame(() => this.animateText(true));
-      });
+      if (this.ready) requestAnimationFrame(() => requestAnimationFrame(() => this.fit()));
     });
-
     afterNextRender(async () => {
-
-      await fontsReady();
-      this.images.set(Object.fromEntries(PROJECTS.map((p) => [p.id, p.shot ?? projectImage(p.id, ACCENT)])));
-
-      this.scene = new KeysScene(this.stageEl().nativeElement, {
-        accent: ACCENT,
-        intro: !this.site.introPlayed && !REDUCED,
-        onEnter: () => this.site.scrollTo('sobre'),
-      });
-      this.site.introPlayed = true;
-      this.bg = new BgScene(this.bgEl().nativeElement, ACCENT, REDUCED);
-      this.animate();
-      this.animateText(false);
-      this.setupPreview(destroyRef);
-      destroyRef.onDestroy(this.site.enableSnap(() => this.stops()));
       this.site.consumeAnchor();
-    });
-
-    destroyRef.onDestroy(() => {
-      this.scene?.dispose();
-      this.bg?.dispose();
-      this.ctx?.revert();
-      this.textCtx?.revert();
-    });
-  }
-
-  /** Paradas del scroll por secciones: el inicio de cada una (y más si alguna no cabe en pantalla). */
-  private stops(): number[] {
-    const vh = innerHeight;
-    const max = document.documentElement.scrollHeight - vh;
-    const out = [0];
-    this.host.nativeElement.querySelectorAll<HTMLElement>('.sec').forEach((sec) => {
-      const top = sec.getBoundingClientRect().top + scrollY;
-      const h = sec.offsetHeight;
-      out.push(top);
-      // solo se añaden paradas intermedias si de verdad no cabe (unos píxeles de más no cuentan)
-      if (h > vh + 40) {
-        for (let y = top + vh; y < top + h - vh; y += vh) out.push(y);
-        out.push(top + h - vh);
-      }
-    });
-    return [...new Set(out.map((y) => Math.round(Math.min(Math.max(y, 0), max))))];
-  }
-
-
-  /** Animaciones ligadas al scroll (todo menos los textos partidos). */
-  private animate() {
-    this.ctx?.revert();
-    const root = this.host.nativeElement;
-    this.ctx = gsap.context(() => {
-      if (REDUCED) return;
-      const hero = this.heroEl().nativeElement;
-      gsap.from('.hero-foot > *', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, delay: this.site.introPlayed ? 0.2 : 1.2 });
-      // el hero se encoge como una tarjeta mientras la siguiente sección sube por encima
-      gsap.to('.hero-inner', {
-        scale: 0.9,
-        borderRadius: 36,
-        opacity: 0.35,
-        ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, pin: true, pinSpacing: false },
-      });
-
-      const st = (trigger: Element, start = 'top 85%') => ({ trigger, start, once: true });
-
-      // fondo: aparece mientras el hero se retira (se calcula a mano: el hero está fijado y medirlo como disparador falla)
-      const bg = this.bgEl().nativeElement;
-      const fade = () => {
-        const o = Math.min(Math.max(scrollY / (innerHeight * 0.85), 0), 1);
-        bg.style.opacity = String(o);
-        this.bg?.setActive(o > 0.01);
+      // scroll por secciones: una parada por sección (y otra al final de las más altas que la pantalla)
+      const off = this.site.enableSnap(() => this.stops());
+      destroyRef.onDestroy(off);
+      await fontsReady();
+      this.ready = true;
+      this.fit();
+      let raf = 0;
+      const onResize = () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => this.fit());
       };
-      fade();
-      ScrollTrigger.create({
-        trigger: root,
-        start: 'top top',
-        end: 'bottom bottom',
-        onUpdate: (self) => {
-          fade();
-          this.bg?.setScroll(self.progress);
-        },
-        onRefresh: fade,
-      });
-
-      // entrada de cada sección: sus bloques suben y se enfocan en cascada, en el orden en que se leen
-      const BLOCKS = '.kicker, .bio > *, .stat, .exp-tab, .exp-card, .prow, .col-head, .group, .soft, .btn-big, .pill, .foot';
-      gsap.utils.toArray<HTMLElement>('.sec').forEach((sec) => {
-        const items = sec.querySelectorAll<HTMLElement>(BLOCKS);
-        if (!items.length) return;
-        gsap.from(items, {
-          y: 36,
-          opacity: 0,
-          filter: 'blur(6px)',
-          duration: 1.1,
-          ease: 'expo.out',
-          stagger: { each: 0.045, from: 'start' },
-          clearProps: 'transform,opacity,filter',
-          scrollTrigger: st(sec, 'top 55%'),
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
-        // admite prefijo y sufijo (+8, 1500+); lo que no es número (∞) se queda tal cual
-        const m = /^(\D*)(\d+)(.*)$/.exec(el.dataset['count'] ?? '');
-        if (!m) return;
-        const [, prefix, num, suffix] = m;
-        const end = Number(num);
-        const o = { v: 0 };
-        gsap.to(o, { v: end, duration: 1.8, delay: 0.3, ease: 'power3.out', scrollTrigger: st(el, 'top 90%'), onUpdate: () => (el.textContent = prefix + Math.round(o.v) + suffix) });
-      });
-    }, root);
-    ScrollTrigger.refresh();
-  }
-
-  /**
-   * Frase y títulos partidos con SplitText. Viven en su propio contexto porque al cambiar de idioma
-   * Angular rehace esos elementos y hay que volver a partirlos (sin repetir el resto de animaciones).
-   */
-  private animateText(langChange: boolean) {
-    this.textCtx?.revert();
-    const root = this.host.nativeElement;
-    this.textCtx = gsap.context(() => {
-      if (REDUCED) return;
-      const words = SplitText.create('.statement', { type: 'words' });
-      gsap.fromTo(words.words, { opacity: 0.14 }, {
-        opacity: 1,
-        stagger: 0.1,
-        ease: 'none',
-        scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 45%', scrub: true },
-      });
-      if (langChange) return;
-      gsap.utils.toArray<HTMLElement>('.title').forEach((el) => {
-        const split = SplitText.create(el, { type: 'lines,words', mask: 'lines' });
-        gsap.from(split.words, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
-      });
-    }, root);
-    ScrollTrigger.refresh();
-  }
-
-  /* ── experiencia: pestañas ── */
-  selectJob(i: number) {
-    if (this.openJob() === i) return;
-    this.openJob.set(i);
-    if (REDUCED) return;
-    // Angular repinta la tarjeta en el siguiente frame; entonces entra su contenido
-    requestAnimationFrame(() => {
-      const card = this.jobCard().nativeElement;
-      gsap.fromTo(card.querySelectorAll('h3, .role-sm, .exp-meta, li'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.03 });
+      addEventListener('resize', onResize);
+      destroyRef.onDestroy(() => removeEventListener('resize', onResize));
+      const ctx = this.animate();
+      destroyRef.onDestroy(() => ctx?.revert());
+      // los proyectos sin captura llevan una portada dibujada con canvas
+      this.images.set(Object.fromEntries(PROJECTS.map((p) => [p.id, p.shot ?? projectImage(p.id, ACCENT)])));
     });
   }
 
-  /* ── proyectos: vista previa que sigue al cursor ── */
-  private setupPreview(destroyRef: DestroyRef) {
-    if (TOUCH) return;
-    const el = this.previewEl().nativeElement;
-    gsap.set(el, { xPercent: -50, yPercent: -50, scale: 0 });
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' });
-    let px = -1;
-    let py = -1;
-    let settle = 0;
-    const move = (e: PointerEvent) => {
-      px = e.clientX;
-      py = e.clientY;
-      xTo(px);
-      yTo(py);
-      // red de seguridad: si el cursor ya no está sobre un proyecto, la vista previa se va
-      if (this.hovered() && !(e.target as Element | null)?.closest?.('.prow')) this.leaveProjects();
-    };
-    // al hacer scroll la lista pasa bajo el cursor quieto: se oculta, y al parar se mira qué hay realmente debajo
-    const hide = () => {
-      this.scrollingUntil = performance.now() + 180;
-      this.leaveProjects();
-      clearTimeout(settle);
-      settle = window.setTimeout(() => {
-        const row = px < 0 ? null : document.elementFromPoint(px, py)?.closest<HTMLElement>('.prow');
-        const id = row ? PROJECTS[[...this.host.nativeElement.querySelectorAll('.prow')].indexOf(row)]?.id : undefined;
-        if (id) this.enterProject(id);
-      }, 220);
-    };
-    addEventListener('pointermove', move, { passive: true });
-    addEventListener('scroll', hide, { passive: true });
-    destroyRef.onDestroy(() => {
-      clearTimeout(settle);
-      removeEventListener('pointermove', move);
-      removeEventListener('scroll', hide);
-    });
+  /** Cada sección debe caber entera en la pantalla (bajo la barra) para quedar centrada con un solo gesto:
+   *  si su contenido es más alto, se reduce un poco con `zoom` (como mucho al 72 %). */
+  private fit() {
+    const wraps = [...this.host.querySelectorAll<HTMLElement>('.sec > .wrap')];
+    const mobile = innerWidth <= 760;
+    const sec = this.host.querySelector<HTMLElement>('.sec');
+    const pad = sec ? parseFloat(getComputedStyle(sec).paddingTop) + parseFloat(getComputedStyle(sec).paddingBottom) : 120;
+    const avail = innerHeight - pad;
+    wraps.forEach((w) => (w.style.zoom = ''));
+    this.lockJobs();
+    for (const w of wraps) {
+      if (mobile) continue;
+      const h = w.offsetHeight;
+      if (h > avail) w.style.zoom = String(Math.max(0.72, Math.floor((avail / h) * 1000) / 1000));
+    }
+    ScrollTrigger.refresh();
   }
 
-  enterProject(id: string) {
-    if (performance.now() < this.scrollingUntil) return;
-    this.hovered.set(id);
-    if (TOUCH) return;
-    const i = PROJECTS.findIndex((p) => p.id === id);
-    const el = this.previewEl().nativeElement;
-    gsap.to(el, { scale: 1, duration: 0.5, ease: 'power3.out' });
-    gsap.to(el.querySelector('.reel'), { yPercent: -100 * i, duration: 0.7, ease: 'power3.inOut' });
+  /** La lista de experiencia reserva el alto de la experiencia más larga abierta:
+   *  al abrir otra, la caja no crece ni encoge. */
+  private lockJobs() {
+    const jobs = this.host.querySelector<HTMLElement>('.jobs');
+    if (!jobs) return;
+    jobs.style.minHeight = '';
+    const bodies = [...jobs.querySelectorAll<HTMLElement>('.job-body')];
+    const open = bodies.find((b) => b.closest('.job')?.classList.contains('open'));
+    const base = jobs.offsetHeight - (open?.offsetHeight ?? 0);
+    const tallest = Math.max(0, ...bodies.map((b) => b.scrollHeight));
+    jobs.style.minHeight = base + tallest + 'px';
   }
 
-  private scrollingUntil = 0;
+  private stops(): number[] {
+    const out: number[] = [];
+    for (const s of this.host.querySelectorAll<HTMLElement>('.sec')) {
+      const top = s.getBoundingClientRect().top + window.scrollY;
+      out.push(top);
+      const extra = s.offsetHeight - innerHeight;
+      if (extra > 8) out.push(top + extra);
+    }
+    return out;
+  }
 
-  leaveProjects() {
-    this.hovered.set(null);
-    if (TOUCH) return;
-    gsap.to(this.previewEl().nativeElement, { scale: 0, duration: 0.4, ease: 'power3.in' });
+  /** Animaciones con el lenguaje de la página: las cajas se despegan del papel y su sombra dura crece. */
+  private animate() {
+    if (REDUCED) return null;
+    return gsap.context(() => {
+      const q = (sel: string, root: ParentNode = this.host) => [...root.querySelectorAll<HTMLElement>(sel)];
+      // tarjetas y botones tienen transición CSS de transform (hover): se apaga mientras anima GSAP
+      const calm = q('.card, .btn, .job-head');
+      calm.forEach((el) => (el.style.transition = 'none'));
+      const restore = (els: HTMLElement[]) => els.forEach((el) => (el.style.transition = ''));
+
+      // portada: título letra a letra, el punto cae, las cajas aterrizan
+      const split = SplitText.create(q('.title')[0], { type: 'chars', mask: 'chars' });
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      intro
+        .from(q('#inicio .box'), { x: 6, y: 6, '--lift': '0px', opacity: 0, duration: 0.6, stagger: 0.12 })
+        .from(q('#inicio .tab'), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.4, ease: 'back.out(3)', stagger: 0.12 }, '<0.2')
+        .from(split.chars.filter((c) => c.textContent !== '.'), { yPercent: 110, duration: 0.7, stagger: 0.025 }, 0.25)
+        .from(q('.title em'), { y: -60, opacity: 0, duration: 0.7, ease: 'bounce.out' }, '>-0.3')
+        .from(q('#inicio .role, #inicio .lede, #inicio .cta .btn'), { y: 14, opacity: 0, duration: 0.5, stagger: 0.07 }, 0.5)
+        .from(q('#inicio .now dt, #inicio .now dd'), { x: -10, opacity: 0, duration: 0.4, stagger: 0.04 }, 0.6)
+        .from(q('#inicio .card'), { y: 20, rotate: (i) => (i % 2 ? 2 : -2), opacity: 0, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.1 }, 0.75)
+        .fromTo(q('#inicio mark'), { '--hl': '0%' }, { '--hl': '100%', duration: 0.9, ease: 'power2.inOut' }, 1)
+        .call(() => restore(q('.card, .btn', q('#inicio')[0])));
+
+      // el resto de secciones, al entrar en pantalla
+      for (const sec of q('.sec:not(#inicio)')) {
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: sec, start: 'top 65%', once: true } });
+        tl.from(q('.box', sec), { x: 6, y: 6, '--lift': '0px', opacity: 0, duration: 0.6 })
+          .from(q('.tab', sec), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.4, ease: 'back.out(3)' }, '<0.15');
+        tl.eventCallback('onComplete', () => restore(q('.card, .btn, .job-head', sec)));
+        const items = q('.statement, .story p, .path li, .job, .card, .daily li, .area, .softs li, .contact h2, .status, .contact .btn', sec);
+        if (items.length) tl.from(items, { y: 18, opacity: 0, duration: 0.5, stagger: { each: 0.05, amount: 0.6 } }, '<0.1');
+        const line = q('.path ol', sec)[0];
+        if (line) tl.fromTo(line, { '--grow': 0 }, { '--grow': 1, duration: 0.8 }, '<');
+        const chips = q('.area .chip', sec);
+        if (chips.length) tl.from(chips, { scale: 0.6, opacity: 0, duration: 0.35, ease: 'back.out(2.5)', stagger: { each: 0.015, amount: 0.5 } }, '<0.2');
+        const marks = q('mark', sec);
+        if (marks.length) tl.fromTo(marks, { '--hl': '0%' }, { '--hl': '100%', duration: 0.8, ease: 'power2.inOut', stagger: 0.25 }, '<0.3');
+      }
+    }, this.host);
+  }
+
+  /** Abre una experiencia y cierra la anterior, animando la altura. */
+  toggleJob(i: number) {
+    const prev = this.openJob();
+    const next = prev === i ? -1 : i;
+    const body = (n: number) => this.host.querySelector<HTMLElement>(`[data-job="${n}"]`);
+    const dur = REDUCED ? 0 : 0.45;
+    const prevEl = prev >= 0 ? body(prev) : null;
+    const nextEl = next >= 0 ? body(next) : null;
+    if (prevEl) gsap.fromTo(prevEl, { height: prevEl.offsetHeight }, { height: 0, duration: dur, ease: 'power3.inOut', clearProps: 'height'});
+    if (nextEl) {
+      gsap.fromTo(nextEl, { height: 0 }, { height: 'auto', duration: dur, ease: 'power3.inOut', clearProps: 'height', });
+      gsap.from(nextEl.querySelectorAll('li'), { x: -12, opacity: 0, duration: dur * 0.8, stagger: 0.04, delay: dur * 0.3 });
+    }
+    this.openJob.set(next);
   }
 
   open(id: string) {
-    this.leaveProjects();
     this.site.go('/proyecto/' + id);
   }
 
-  levelName(id: string) {
-    return LEVELS.find((l) => l.id === id)!.name[this.L()];
-  }
-
-  /* ── contacto ── */
   async copy() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
@@ -303,5 +196,4 @@ export class HomeComponent {
       location.href = 'mailto:' + PROFILE.email;
     }
   }
-
 }

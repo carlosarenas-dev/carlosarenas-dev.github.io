@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "ng serve",
-    "build": "ng build"
+    "start": "node scripts/blog.mjs && ng serve",
+    "build": "node scripts/blog.mjs && ng build",
+    "blog": "node scripts/blog.mjs"
   },
   "dependencies": {
     "@angular/common": "^21.0.0",
@@ -24,6 +25,8 @@
     "@angular/cli": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
     "@types/three": "^0.181.0",
+    "marked": "^18.4.2",
+    "sharp": "^0.35.6",
     "typescript": "~5.9.0"
   }
 }
