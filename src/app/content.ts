@@ -124,6 +124,36 @@ export const PROJECTS: {
   kind: L;
 }[] = [
   {
+    id: 'aurora',
+    name: 'Clínica Aurora',
+    kind: { es: 'Gestión para clínica dental', en: 'Dental clinic management' },
+    stack: ['Angular', 'NestJS', 'PostgreSQL', 'Docker'],
+    shot: 'projects/aurora.webp',
+    summary: {
+      es: 'Sistema completo para una clínica dental: web pública, agenda, historias clínicas, caja con comprobantes electrónicos y WhatsApp, todo en un mismo panel. Es un proyecto propio, con un negocio y pacientes ficticios.',
+      en: 'Complete system for a dental clinic: public website, schedule, medical records, billing with electronic receipts and WhatsApp, all in one panel. It is a personal project, with a fictional business and patients.',
+    },
+    details: {
+      es: [
+        'Agenda por odontólogo en vista de día, semana y mes. Solo ofrece horas libres y evita que dos personas reserven el mismo horario a la vez.',
+        'Ficha del paciente con historia clínica, odontograma y carpeta de archivos para radiografías y documentos.',
+        'Boletas, facturas y notas de crédito electrónicas firmadas y enviadas directamente a SUNAT, sin intermediarios. Probado en su entorno de pruebas (beta).',
+        'Bandeja de WhatsApp con asistente automático, confirmaciones y recordatorios de citas, sobre la API oficial de Meta. Incluye un modo de prueba.',
+        'Permisos configurables para administración, odontología, recepción y asistencia.',
+        '36 pruebas automatizadas, unitarias y de punta a punta, con integración continua en GitHub Actions.',
+      ],
+      en: [
+        'Schedule per dentist with day, week and month views. It only offers free slots and prevents two people from booking the same time at once.',
+        'Patient record with medical history, dental chart and a file folder for X-rays and documents.',
+        'Electronic receipts, invoices and credit notes, signed and sent directly to SUNAT (the Peruvian tax authority) with no intermediaries. Tested in its beta environment.',
+        'WhatsApp inbox with an automatic assistant, appointment confirmations and reminders, built on the official Meta API. Includes a test mode.',
+        'Configurable permissions for administrators, dentists, front desk and assistants.',
+        '36 automated tests, unit and end-to-end, with continuous integration on GitHub Actions.',
+      ],
+    },
+    url: 'https://github.com/carlosarenas-dev/clinica-aurora',
+  },
+  {
     id: 'stocktrace',
     name: 'StockTrace',
     kind: { es: 'Inventario y trazabilidad', en: 'Inventory and traceability' },
@@ -289,6 +319,8 @@ export const SKILLS: { name: string; area: Area; level: Level; note?: L; icon?: 
   { name: 'Angular', area: 'frontend', level: 'advanced', note: { es: 'Tableros, paneles y componentes reutilizables', en: 'Dashboards, panels and reusable components' }, icon: 'angular' },
   { name: 'SQL Server', area: 'data', level: 'advanced', note: { es: 'Sistemas de gestión y reportes', en: 'Management systems and reports' }, icon: 'sqlserver' },
   { name: 'TypeScript', area: 'frontend', level: 'advanced', note: { es: 'Aplicaciones web y bibliotecas de componentes', en: 'Web apps and component libraries' }, icon: 'typescript' },
+  { name: 'Node.js / NestJS', area: 'backend', level: 'intermediate', glyph: '⬡' },
+  { name: 'PostgreSQL', area: 'data', level: 'intermediate', glyph: '◫' },
   { name: 'Microservicios', area: 'backend', level: 'intermediate', glyph: '{ }' },
   { name: 'C# / ASP.NET', area: 'backend', level: 'intermediate', icon: 'csharp' },
   { name: 'PHP', area: 'backend', level: 'intermediate', icon: 'php' },
@@ -355,6 +387,39 @@ export const PATH: { year: string; icon: IconName; title: L; place?: string }[] 
 ];
 
 
+/** Lo que ofrezco a un negocio. `see` es el proyecto que lo demuestra. */
+export const SERVICES: { icon: IconName; name: L; desc: L; see?: string }[] = [
+  {
+    icon: 'globe',
+    name: { es: 'Páginas web', en: 'Websites' },
+    desc: { es: 'Para presentar tu negocio y recibir consultas. Rápidas, claras y pensadas para el celular.', en: 'To present your business and receive enquiries. Fast, clear and designed for phones.' },
+    see: 'lafesta',
+  },
+  {
+    icon: 'building',
+    name: { es: 'Sistemas a medida', en: 'Custom systems' },
+    desc: { es: 'Citas, inventario, ventas o reportes en un solo lugar, según cómo trabaja tu equipo.', en: 'Appointments, inventory, sales or reports in one place, built around how your team works.' },
+    see: 'aurora',
+  },
+  {
+    icon: 'link',
+    name: { es: 'Integraciones', en: 'Integrations' },
+    desc: { es: 'Conecto tu sistema con WhatsApp, facturación electrónica u otros servicios.', en: 'I connect your system to WhatsApp, electronic invoicing or other services.' },
+    see: 'aurora',
+  },
+  {
+    icon: 'tools',
+    name: { es: 'Mejoras y arreglos', en: 'Fixes and improvements' },
+    desc: { es: 'Corrijo errores y agrego funciones a sistemas que ya usas, sin empezar de cero.', en: 'I fix bugs and add features to systems you already use, without starting over.' },
+  },
+];
+export const STEPS: L[] = [
+  { es: 'Me cuentas qué necesitas y qué te está dando problemas.', en: 'You tell me what you need and what is giving you trouble.' },
+  { es: 'Te envío una propuesta escrita con alcance, precio y fecha.', en: 'I send you a written proposal with scope, price and date.' },
+  { es: 'Ves avances mientras lo construyo y opinas a tiempo.', en: 'You see progress as I build it, so you can give feedback in time.' },
+  { es: 'Lo entrego funcionando y te enseño a usarlo.', en: 'I deliver it working and show you how to use it.' },
+];
+
 export const STATEMENT: L = {
   es: 'Todo empezó por querer cambiar un videojuego.',
   en: 'It all started with wanting to change a video game.',
@@ -393,12 +458,12 @@ export const NOW: { icon: IconName; label: L; value?: L; chips?: string[] }[] = 
 
 export const UI = {
   es: {
-    tabs: { hello: 'hola.txt', now: 'perfil.txt', work: 'proyectos/', about: 'sobre-mi.txt', exp: 'experiencia.txt', skills: 'habilidades.txt', contact: 'contacto.txt' },
+    tabs: { hello: 'hola.txt', now: 'perfil.txt', work: 'proyectos/', about: 'sobre-mi.txt', exp: 'experiencia.txt', services: 'servicios.txt', skills: 'habilidades.txt', contact: 'contacto.txt' },
     toDark: 'Cambiar a modo oscuro',
     toLight: 'Cambiar a modo claro',
     menu: 'Menú',
     seeAll: 'ver todos',
-    nav: { about: 'Sobre mí', exp: 'Experiencia', projects: 'Proyectos', stack: 'Habilidades', contact: 'Contacto' },
+    nav: { about: 'Sobre mí', exp: 'Experiencia', projects: 'Proyectos', services: 'Servicios', stack: 'Habilidades', contact: 'Contacto' },
     available: 'Abierto a nuevas oportunidades',
     write2: 'Escríbeme',
     cvMine: 'Descargar mi CV',
@@ -460,6 +525,11 @@ export const UI = {
     expTitle2: 'Experiencia',
     projTitle2: 'Proyectos',
     skillsTitle2: 'Habilidades',
+    servicesTitle: '¿Qué puedo hacer por tu negocio?',
+    stepsTitle: 'Cómo es trabajar conmigo',
+    example: 'Ejemplo:',
+    quote: 'Cuéntame tu proyecto',
+    quoteSubject: 'Tengo un proyecto',
     more: 'Ver más',
     less: 'Ver menos',
     pathTitle: 'El camino',
@@ -469,12 +539,12 @@ export const UI = {
     lost: { tab: '404.txt', title: 'Esta página no existe', text: 'El enlace está roto o la página cambió de sitio. Desde la portada puedes ver todo.', home: 'Ir a la portada' },
   },
   en: {
-    tabs: { hello: 'hello.txt', now: 'profile.txt', work: 'projects/', about: 'about-me.txt', exp: 'experience.txt', skills: 'skills.txt', contact: 'contact.txt' },
+    tabs: { hello: 'hello.txt', now: 'profile.txt', work: 'projects/', about: 'about-me.txt', exp: 'experience.txt', services: 'services.txt', skills: 'skills.txt', contact: 'contact.txt' },
     toDark: 'Switch to dark mode',
     toLight: 'Switch to light mode',
     menu: 'Menu',
     seeAll: 'see all',
-    nav: { about: 'About', exp: 'Experience', projects: 'Projects', stack: 'Skills', contact: 'Contact' },
+    nav: { about: 'About', exp: 'Experience', projects: 'Projects', services: 'Services', stack: 'Skills', contact: 'Contact' },
     available: 'Open to new opportunities',
     write2: 'Write to me',
     cvMine: 'Download my CV',
@@ -536,6 +606,11 @@ export const UI = {
     expTitle2: 'Experience',
     projTitle2: 'Projects',
     skillsTitle2: 'Skills',
+    servicesTitle: 'What can I do for your business?',
+    stepsTitle: 'What working with me is like',
+    example: 'Example:',
+    quote: 'Tell me about your project',
+    quoteSubject: 'I have a project',
     more: 'Show more',
     less: 'Show less',
     pathTitle: 'The path',

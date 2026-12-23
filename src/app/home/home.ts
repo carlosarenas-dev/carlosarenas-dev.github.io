@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRe
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { AREAS, Area, EXPERIENCE, HERO, KEY_FACTS, NOW, PATH, PROFILE, PROJECTS, SKILLS, SOFT_SKILLS, STATEMENT } from '../content';
+import { AREAS, Area, EXPERIENCE, HERO, KEY_FACTS, NOW, PATH, PROFILE, PROJECTS, SERVICES, SKILLS, SOFT_SKILLS, STATEMENT, STEPS } from '../content';
 import { fontsReady, projectImage } from '../gl/project-image';
 import { REDUCED, Site } from '../site';
 import { DogComponent } from '../ui/dog';
@@ -43,6 +43,9 @@ export class HomeComponent {
   /** Lo que uso a diario, con contexto. */
   readonly daily = SKILLS.filter((s) => s.level === 'advanced');
   readonly softSkills = SOFT_SKILLS;
+  readonly services = SERVICES;
+  readonly steps = STEPS;
+  readonly encode = encodeURIComponent;
   /** La historia de «Sobre mí»: lo que va entre ** se resalta. */
   readonly bio = computed(() =>
     PROFILE.bio[this.L()].map((p) => p.split('**').map((text, i) => ({ text, hi: i % 2 === 1 }))),
@@ -155,7 +158,7 @@ export class HomeComponent {
         tl.from(q('.box', sec), { x: 6, y: 6, '--lift': '0px', opacity: 0, duration: 0.6 })
           .from(q('.tab', sec), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.4, ease: 'back.out(3)' }, '<0.15');
         tl.eventCallback('onComplete', () => restore(q('.card, .btn, .job-head', sec)));
-        const items = q('.statement, .story p, .path li, .job, .card, .daily li, .area, .softs li, .contact h2, .status, .contact .btn', sec);
+        const items = q('.statement, .story p, .path li, .job, .card, .daily li, .area, .softs li, .offers li, .steps li, .contact h2, .status, .contact .btn', sec);
         if (items.length) tl.from(items, { y: 18, opacity: 0, duration: 0.5, stagger: { each: 0.05, amount: 0.6 } }, '<0.1');
         const line = q('.path ol', sec)[0];
         if (line) tl.fromTo(line, { '--grow': 0 }, { '--grow': 1, duration: 0.8 }, '<');
@@ -181,6 +184,10 @@ export class HomeComponent {
       gsap.from(nextEl.querySelectorAll('li'), { x: -12, opacity: 0, duration: dur * 0.8, stagger: 0.04, delay: dur * 0.3 });
     }
     this.openJob.set(next);
+  }
+
+  projectName(id: string) {
+    return PROJECTS.find((p) => p.id === id)?.name;
   }
 
   open(id: string) {

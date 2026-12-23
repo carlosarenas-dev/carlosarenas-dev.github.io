@@ -151,7 +151,7 @@
       <span class="tab"><ui-icon name="folder" />{{ tb.work }}</span>
       <h2 class="sr-only">{{ t().projTitle2 }}</h2>
       <div class="body">
-        <div class="cards three">
+        <div class="cards all">
           @for (p of projects; track p.id) {
             <a class="card" [href]="'/proyecto/' + p.id" (click)="$event.preventDefault(); open(p.id)">
               <span class="shot">
@@ -168,6 +168,39 @@
               </span>
             </a>
           }
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── Servicios ─────────────────────────────────────────────── -->
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <article class="box">
+      <span class="tab"><ui-icon name="case" />{{ tb.services }}</span>
+      <div class="body">
+        <h2 class="statement wide">{{ t().servicesTitle }}</h2>
+        <ul class="offers">
+          @for (s of services; track $index) {
+            <li>
+              <ui-icon [name]="s.icon" />
+              <h3>{{ s.name[l] }}</h3>
+              <p>{{ s.desc[l] }}</p>
+              @if (s.see; as id) {
+                <a [href]="'/proyecto/' + id" (click)="$event.preventDefault(); open(id)">{{ t().example }} {{ projectName(id) }} <ui-icon name="arrow" class="s" /></a>
+              }
+            </li>
+          }
+        </ul>
+        <h3 class="mini steps-head">{{ t().stepsTitle }}</h3>
+        <ol class="steps">
+          @for (s of steps; track $index) {
+            <li><b>{{ $index + 1 }}</b><span>{{ s[l] }}</span></li>
+          }
+        </ol>
+        <div class="cta">
+          <a class="btn main" [href]="'mailto:' + profile.email + '?subject=' + encode(t().quoteSubject)"><ui-icon name="mail" />{{ t().quote }}</a>
         </div>
       </div>
     </article>

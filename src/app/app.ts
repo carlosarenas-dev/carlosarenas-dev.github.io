@@ -5,7 +5,7 @@ import { filter, map } from 'rxjs';
 import { Site } from './site';
 import { Icon } from './ui/icon';
 
-type NavId = 'about' | 'exp' | 'projects' | 'stack' | 'contact';
+type NavId = 'about' | 'exp' | 'projects' | 'services' | 'stack' | 'contact';
 
 @Component({
   selector: 'app-root',
@@ -21,6 +21,7 @@ export class App {
     { id: 'about', anchor: 'sobre' },
     { id: 'exp', anchor: 'experiencia' },
     { id: 'projects', anchor: 'proyectos' },
+    { id: 'services', anchor: 'servicios' },
     { id: 'stack', anchor: 'stack' },
     { id: 'contact', anchor: 'contacto' },
   ];
