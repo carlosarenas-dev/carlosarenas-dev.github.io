@@ -118,6 +118,8 @@ export const PROJECTS: {
   url?: string;
   /** sitio publicado (demo en vivo) */
   demo?: string;
+  /** usuario y contraseña de la demo */
+  demoLogin?: string;
   /** captura real (en public/); si no hay, se dibuja una portada con canvas */
   shot?: string;
   /** qué es, en pocas palabras (tarjetas) */
@@ -125,6 +127,8 @@ export const PROJECTS: {
 }[] = [
   {
     id: 'aurora',
+    demo: 'https://carlosarenas.dev/proyectos/aurora/',
+    demoLogin: 'admin / admin',
     name: 'Clínica Aurora',
     kind: { es: 'Gestión para clínica dental', en: 'Dental clinic management' },
     stack: ['Angular', 'NestJS', 'PostgreSQL', 'Docker'],
@@ -155,6 +159,8 @@ export const PROJECTS: {
   },
   {
     id: 'stocktrace',
+    demo: 'https://carlosarenas.dev/proyectos/stocktrace/',
+    demoLogin: 'admin / admin',
     name: 'StockTrace',
     kind: { es: 'Inventario y trazabilidad', en: 'Inventory and traceability' },
     stack: ['Spring Boot', 'Angular', 'PostgreSQL', 'Docker'],
@@ -207,6 +213,8 @@ export const PROJECTS: {
   },
   {
     id: 'custodio',
+    demo: 'https://carlosarenas.dev/proyectos/custodio/',
+    demoLogin: 'admin / admin',
     name: 'Custodio',
     kind: { es: 'App Android, web y servidor', en: 'Android app, web and server' },
     stack: ['Kotlin', 'Jetpack Compose', 'Python', 'WebAuthn'],
@@ -491,7 +499,8 @@ export const UI = {
     stackLabel: 'Tecnologías',
     linkLabel: 'Enlace',
     repo: 'Repositorio',
-    demo: 'Ver en vivo',
+    demo: 'Ver demo',
+    demoLogin: 'Usuario y contraseña:',
     private: 'Privado',
     highlights: 'Lo más destacado',
     next: 'Siguiente proyecto',
@@ -572,7 +581,8 @@ export const UI = {
     stackLabel: 'Technologies',
     linkLabel: 'Link',
     repo: 'Repository',
-    demo: 'Live site',
+    demo: 'Open demo',
+    demoLogin: 'User and password:',
     private: 'Private',
     highlights: 'Highlights',
     next: 'Next project',

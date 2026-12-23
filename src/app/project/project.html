@@ -19,6 +19,9 @@
       <div class="links">
         @if (pr.demo) {
           <a class="btn main" [href]="pr.demo" target="_blank" rel="noopener"><ui-icon name="link" />{{ t().demo }}</a>
+          @if (pr.demoLogin) {
+            <span class="chip">{{ t().demoLogin }} {{ pr.demoLogin }}</span>
+          }
         }
         @if (pr.url) {
           <a class="btn" [href]="pr.url" target="_blank" rel="noopener"><ui-icon name="code" />{{ t().repo }}</a>
