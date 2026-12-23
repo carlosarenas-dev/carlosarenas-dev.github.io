@@ -1,6 +1,6 @@
 # Portfolio — Carlos Arenas
 
-Portfolio de **Carlos Arenas**, desarrollador Full Stack: **https://carlosarenas-dev.github.io**
+Portfolio de **Carlos Arenas**, desarrollador Full Stack: **https://carlosarenas.dev**
 
 ![Portada del portfolio](docs/portada.png)
 

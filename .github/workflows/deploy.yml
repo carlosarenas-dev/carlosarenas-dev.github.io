@@ -31,7 +31,7 @@ jobs:
         working-directory: dist/portfolio/browser
         run: |
           cp index.html 404.html
-          for path in $(grep -oE 'github.io/(proyecto|blog)[a-z0-9/-]*' sitemap.xml | sed 's|github.io/||'); do
+          for path in $(grep -oE 'carlosarenas.dev/(proyecto|blog)[a-z0-9/-]*' sitemap.xml | sed 's|carlosarenas.dev/||'); do
             mkdir -p "$path" && cp index.html "$path/index.html"
           done
       - uses: actions/upload-pages-artifact@v3

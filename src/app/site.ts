@@ -15,7 +15,7 @@ export class Site {
   private readonly router = inject(Router);
   private readonly titleSvc = inject(Title);
   private readonly meta = inject(Meta);
-  static readonly ORIGIN = 'https://carlosarenas-dev.github.io';
+  static readonly ORIGIN = 'https://carlosarenas.dev';
 
   readonly lang = signal<Lang>(this.initialLang());
   readonly t = computed(() => UI[this.lang()]);
